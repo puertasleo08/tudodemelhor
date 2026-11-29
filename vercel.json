@@ -3,6 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tudodemelhor.com.br"
+        }
+      ],
+      "destination": "https://www.tudodemelhor.com.br/$1",
+      "statusCode": 301
+    },
+    {
       "source": "/acquabios-premium-single",
       "destination": "/",
       "permanent": true
@@ -701,6 +712,21 @@
       "source": "/review-foston-s09-pro.html",
       "destination": "/review-foston-s09-pro-bluetooth",
       "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)\\.html",
+      "destination": "/$1",
+      "statusCode": 301
     }
   ],
   "headers": [

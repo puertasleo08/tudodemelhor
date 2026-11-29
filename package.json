@@ -1,0 +1,13 @@
+{
+  "name": "tudodemelhor-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal Tudo de Melhor - Mobilidade Elétrica e Produtos de Alto Valor",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
