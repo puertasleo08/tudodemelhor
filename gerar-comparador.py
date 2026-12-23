@@ -37,9 +37,48 @@ NAMES = {
 }
 
 
+PHOTOS = {
+    "scooter-x13-ex-foston": "LP/x13-ex-capa-poster.webp",
+    "foston-x13-max": "LP/x13-max-capa-poster.webp",
+    "v9-max": "LP/v9-max-capa-poster.webp",
+    "scooter-azm-x13": "REVIEW/azm-x13-vermelha-mini.webp",
+    "ouxi-v8-pro": "REVIEW/bike-v8-pro/capa-v8-pro.jpeg",
+}
+ALT = {
+    "bike-dobravel-350w": "Dobrável preta de perfil com aros iluminados em azul",
+    "bike-dobravel-400w": "Dobrável cinza com bagageiro e farol dianteiro",
+    "foston-s09-pro-bluetooth": "S09 Pro de perfil com detalhes vermelhos nas rodas",
+    "hitway-h18": "Patinete preto com pneus largos e descanso lateral",
+    "honeywhale-b20": "B20 preta com farol e banco ajustável",
+    "honeywhale-g3-pro": "G3 Pro com detalhes amarelos e acessórios ao lado",
+    "honeywhale-m2-max-b": "Patinete com banco, molas laranja e painel em destaque",
+    "honeywhale-s6-s": "S6-S branca de pneus largos vista de lado",
+    "inow-v40-pro": "V40 Pro preta com retrovisores e banco alongado",
+    "moto-eletrica-chopper": "Chopper preta com assento e encosto marrons",
+    "moto-eletrica-gt600": "GT600 cinza com paralama alto e pneus de trilha",
+    "nado-k3": "K3 preta vista de frente com bagageiro traseiro",
+    "oimotoo-a9": "A9 preta com suspensão dianteira dourada",
+    "oimotoo-patinete-350w": "Patinete com rodas iluminadas nas posições aberta e dobrada",
+    "oimotoo-s6": "S6 com detalhe vermelho no guidão e rodas iluminadas",
+    "ouxi-gt2000": "GT2000 preta com farol circular e acessórios",
+    "scooter-1000w-48v": "Scooter branca com guidão alto e encosto traseiro",
+    "scooter-eletrico-dx5": "Dx5 com retrovisores e detalhes marrons no quadro",
+    "scooter-x13-60v": "X13 azul com banco marrom e encosto",
+    "verdevento-1000w-60v": "Verdevento preta de perfil com suporte traseiro",
+    "xroymexroy-eb5": "EB5 com banco marrom e pneus largos",
+    "xroymexroy-ucitys": "UCITYS com quadro baixo e bagageiro",
+    "scooter-x13-ex-foston": "Foston X13 EX escura estacionada na rua, vista de lado",
+    "foston-x13-max": "Detalhe do cesto, farol e roda dianteira da X13 Max branca",
+    "v9-max": "Ciclista na V9 Max de pneus largos junto a um muro",
+    "scooter-azm-x13": "AZM X13 vermelha com cesto frontal e encosto traseiro",
+    "ouxi-v8-pro": "Duas bicicletas Ouxi V8 Pro com selim marrom sobre fundo escuro",
+}
+
+
 def graph(html):
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
-        yield from json.loads(block).get("@graph", [])
+        data = json.loads(block)
+        yield from data if isinstance(data, list) else data.get("@graph", [data])
 
 
 def specs(html):
@@ -76,25 +115,41 @@ def specs(html):
 catalog = {}
 ranked = []
 for path in sorted(ROOT.glob("*.html")):
-    if not path.stem.startswith(("review-", "melhores-", "foston-x13-max")):
-        continue
-    if path.stem in ("review-galaxy-tab-s11", "melhores-ar-condicionados"):
+    if path.stem.startswith("lp-") or path.stem == "scooter-eletrica-x13":
         continue
     html = path.read_text(encoding="utf-8-sig")
-    if path.stem.startswith("melhores-"):
-        for node in graph(html):
+    if re.search(r"<meta\b[^>]*\bnoindex\b", html, re.I):
+        continue
+    nodes = list(graph(html))
+    if path.stem.startswith(("melhores-bicicletas", "melhores-patinetes", "melhores-motos", "melhores-scooters")):
+        for node in nodes:
             if node["@type"] == "ItemList":
                 ranked.extend(x["item"] for x in node["itemListElement"])
         continue
+    product = next((x for x in nodes if x.get("@type") == "Product"), None)
+    if not product:
+        continue
     slug = path.stem.removeprefix("review-")
-    product = next(x for x in graph(html) if x["@type"] == "Product")
+    pillar = next((x["itemListElement"][1]["name"].lower() for x in nodes
+                   if x.get("@type") == "BreadcrumbList" and len(x["itemListElement"]) > 1), "")
+    category = next((key for word, key in (("bicicleta", "bikes"), ("scooter", "scooters"),
+                     ("patinete", "patinetes"), ("moto", "motos")) if word in pillar), None)
+    if slug == "scooter-1000w-48v":
+        category = "scooters"  # O breadcrumb aponta para o guia geral de 1000 W.
+    if category is None:
+        continue
+    photo = "/assets/produtos/" + PHOTOS.get(slug, f"COMPARADOR/{slug}.webp")
+    if not (ROOT / photo[1:]).is_file() or slug not in ALT:
+        raise ValueError(f"Verificar miniatura e texto alternativo de {slug}")
     rating = product["review"]["reviewRating"]
     offers = product["offers"]
     url = re.search(r'href="(https://meli\.la/[^"]+)"', html)[1]
     offer = next(x for x in offers.get("offers", [offers]) if x["url"] == url)
     if float(rating["bestRating"]) != 10 or offer["priceCurrency"] != "BRL":
         raise ValueError(path)
-    catalog[slug] = dict(nome=NAMES[slug], review="/" + path.stem, ml=url,
+    catalog[slug] = dict(nome=NAMES.get(slug, product["name"]), categoria=category,
+                         marca=product.get("brand", {}).get("name", ""), imagem=photo, alt=ALT[slug],
+                         review="/" + path.stem, ml=url,
                          nota=float(rating["ratingValue"]), preco=float(offer["price"]), **specs(html))
 
 # Havendo mais de um anúncio, manter o preço, a nota e o link da review juntos.

@@ -9,34 +9,15 @@
     ['honeywhale-b20', 'oimotoo-s6', 'B20 × Oimotoo S6'],
     ['hitway-h18', 'honeywhale-g3-pro', 'H18 × G3 Pro']
   ];
-  const photos = {
-    'scooter-x13-ex-foston': '/assets/produtos/LP/x13-ex-capa-poster.webp',
-    'foston-x13-max': '/assets/produtos/LP/x13-max-capa-poster.webp',
-    'v9-max': '/assets/produtos/LP/v9-max-capa-poster.webp',
-    'scooter-azm-x13': '/assets/produtos/REVIEW/azm-x13-vermelha.webp',
-    'ouxi-v8-pro': '/assets/produtos/REVIEW/bike-v8-pro/capa-v8-pro.jpeg'
-  };
-  const descriptions = {
-    'scooter-x13-ex-foston': 'Foston X13 EX escura estacionada na rua, vista de lado',
-    'foston-x13-max': 'Detalhe do cesto, farol e roda dianteira da X13 Max branca',
-    'v9-max': 'Ciclista na V9 Max de pneus largos junto a um muro',
-    'scooter-azm-x13': 'AZM X13 vermelha com cesto frontal e encosto traseiro',
-    'ouxi-v8-pro': 'Duas bicicletas Ouxi V8 Pro com selim marrom sobre fundo escuro'
-  };
-  const fields = [
-    ['preco', 'Preço', money, -1, 'Preço menor', 'Preço maior'],
-    ['nota', 'Nota', n => n.toFixed(1).replace('.', ',') + '/10', 1, 'Nota maior', 'Nota menor'],
-    ['watts', 'Potência', n => n + ' W', 1, 'Mais potência', 'Menos potência'],
-    ['autonomia', 'Autonomia', String, 1, 'Maior alcance declarado', 'Menor alcance declarado'],
-    ['cargaKg', 'Carga máxima', n => n + ' kg', 1, 'Suporta mais peso', 'Suporta menos peso'],
-    ['velocidade', 'Velocidade', String],
-    ['bateria', 'Bateria', String],
-    ['freios', 'Freios', String],
-    ['partida', 'Partida', String]
-  ];
+  const categories = { todos: 'Todos', bikes: 'Bikes Elétricas', scooters: 'Scooters', patinetes: 'Patinetes', motos: 'Motos' };
   const notice = $('#aviso');
-  const inputs = [$('#a'), $('#b')];
-  let catalog, pair, timer;
+  const slots = ['a', 'b', 'c'];
+  const selected = new Map();
+  const pickers = new Map();
+  let catalog, models, category = 'todos', third = false, active, timer;
+  const selectedModels = () => slots.flatMap(key => selected.has(key) ? [selected.get(key)] : []);
+  const grade = value => value.toFixed(1).replace('.', ',') + '/10';
+  const range = model => Number(model.autonomia?.match(/\d+/g)?.at(-1));
 
   function element(tag, classes, content) {
     const node = document.createElement(tag);
@@ -45,18 +26,169 @@
     return node;
   }
 
-  function card(model, index) {
-    const box = element('article', 'glass flex min-w-0 flex-col overflow-hidden');
-    if (pair.every(m => photos[m.slug])) {
-      const img = element('img', 'aspect-video w-full object-contain bg-slate-50');
-      img.width = 480;
-      img.height = 270;
-      img.alt = descriptions[model.slug];
-      img.src = photos[model.slug];
-      box.append(img);
+  function photo(model, compact) {
+    const img = element('img', compact ? 'h-12 w-12 shrink-0 rounded-lg bg-white object-contain' :
+      'aspect-video w-full bg-white object-contain');
+    img.width = compact ? 48 : 480;
+    img.height = compact ? 48 : 270;
+    img.alt = model.alt;
+    img.loading = compact ? 'lazy' : 'eager';
+    img.src = model.imagem;
+    return img;
+  }
+
+  function summary(model) {
+    const text = element('span', 'min-w-0 flex-1 text-left');
+    text.append(element('span', 'block break-words text-sm font-extrabold', model.nome),
+      element('span', 'block text-xs font-medium text-brand-muted', categories[model.categoria] + ' · ★ ' + grade(model.nota)));
+    return [photo(model, true), text];
+  }
+
+  function closePicker(restoreFocus = false) {
+    if (!active) return;
+    const { panel, button, input } = active;
+    active = null;
+    panel.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    if (restoreFocus) button.focus();
+  }
+
+  function makePicker(key) {
+    const label = 'Modelo ' + key.toUpperCase();
+    const root = element('div', 'relative min-w-0');
+    const button = element('button', 'flex min-h-[84px] w-full items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 p-3 hover:border-orange-500 aria-expanded:border-orange-500');
+    button.id = key;
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.setAttribute('aria-expanded', 'false');
+    const panel = element('div', 'absolute left-0 top-full z-30 mt-1 w-full rounded-xl border border-slate-200 bg-white p-2 shadow-xl');
+    panel.id = 'painel-' + key;
+    panel.hidden = true;
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Escolher ' + label);
+    button.setAttribute('aria-controls', panel.id);
+    const input = element('input', 'w-full rounded-lg border border-slate-300 px-3 py-2 text-base');
+    input.type = 'search';
+    input.autocomplete = 'off';
+    input.placeholder = 'Buscar por nome ou marca';
+    input.setAttribute('aria-label', label + ' · buscar por nome ou marca');
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    const list = element('div', 'max-h-[40vh] overflow-y-auto overscroll-contain');
+    list.id = 'lista-' + key;
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-label', label);
+    input.setAttribute('aria-controls', list.id);
+    const count = element('p', 'p-2 text-xs text-brand-muted');
+    count.setAttribute('role', 'status');
+    panel.append(input, count, list);
+    root.append(button, panel);
+    $('#slots').append(root);
+    const picker = { root, panel, button, input };
+    pickers.set(key, picker);
+    let options = [], index = -1;
+
+    function highlight(next) {
+      if (!options.length) return;
+      if (index >= 0) list.children[index].classList.remove('bg-orange-50');
+      index = (next + options.length) % options.length;
+      const item = list.children[index];
+      item.classList.add('bg-orange-50');
+      input.setAttribute('aria-activedescendant', item.id);
+      item.scrollIntoView({ block: 'nearest' });
     }
+
+    function choose(model) {
+      selected.set(key, model);
+      closePicker(true);
+      render(label + ' · ' + model.nome);
+    }
+
+    function search() {
+      const terms = input.value.trim().split(/\s+/).map(normalize);
+      const used = selectedModels().filter(m => m !== selected.get(key));
+      options = models.filter(m => !used.includes(m) && (category === 'todos' || m.categoria === category)
+        && terms.every(term => m.search.includes(term)));
+      index = -1;
+      input.removeAttribute('aria-activedescendant');
+      list.replaceChildren(...options.map((model, i) => {
+        const item = element('div', 'flex cursor-pointer items-center gap-2 rounded-lg p-2 hover:bg-slate-100');
+        item.id = list.id + '-' + i;
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', model === selected.get(key));
+        item.append(...summary(model));
+        item.onmousedown = event => event.preventDefault();
+        item.onclick = () => choose(model);
+        return item;
+      }));
+      list.scrollTop = 0;
+      count.textContent = options.length ? options.length + (options.length === 1 ? ' opção · ' : ' opções · ') + categories[category] :
+        'Nenhum modelo disponível. Mude a busca ou o filtro.';
+    }
+
+    function open() {
+      closePicker();
+      active = picker;
+      input.value = '';
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      input.setAttribute('aria-expanded', 'true');
+      search();
+      input.focus();
+      panel.scrollIntoView({ block: 'nearest' });
+    }
+
+    picker.open = open;
+    button.onclick = () => active === picker ? closePicker(true) : open();
+    button.onkeydown = event => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        open();
+        highlight(0);
+      }
+    };
+    input.oninput = search;
+    input.onkeydown = event => {
+      if (event.isComposing) return;
+      if (event.key === 'Tab') return;
+      if (event.key === 'Escape') closePicker(true);
+      else if (event.key === 'ArrowDown') highlight(index + 1);
+      else if (event.key === 'ArrowUp') highlight(index < 0 ? options.length - 1 : index - 1);
+      else if (event.key === 'Enter' && options.length) choose(options[Math.max(0, index)]);
+      else return;
+      event.preventDefault();
+    };
+  }
+
+  function setCategory(next) {
+    category = next;
+    for (const button of $('#filtros').children) button.setAttribute('aria-pressed', button.value === category);
+    notice.textContent = 'Filtro de busca · ' + categories[category] + '. As escolhas atuais foram mantidas.';
+  }
+
+  function updatePickers() {
+    $('#slots').className = 'mt-4 grid gap-3 ' + (third ? 'md:grid-cols-3' : 'md:grid-cols-2');
+    for (const [key, { button, root }] of pickers) {
+      root.hidden = key === 'c' && !third;
+      const model = selected.get(key);
+      const letter = key.toUpperCase();
+      button.setAttribute('aria-label', 'Modelo ' + letter + ' · ' + (model ? model.nome : 'Escolher modelo'));
+      button.replaceChildren(element('span', 'rounded-lg bg-slate-800 px-2 py-1 text-xs font-bold text-white', letter));
+      if (model) button.append(...summary(model));
+      else button.append(element('span', 'flex-1 text-left text-sm font-bold text-orange-700', 'Escolher modelo'));
+      button.append(element('span', 'text-brand-muted', '▾'));
+    }
+    $('#terceiro').textContent = third ? 'Remover 3º modelo' : '+ Adicionar 3º modelo';
+    $('#trocar').disabled = !selected.has('a') && !selected.has('b');
+  }
+
+  function card(model, key) {
+    const box = element('article', 'glass flex min-w-0 flex-col overflow-hidden');
+    box.append(photo(model, false));
     const body = element('div', 'flex flex-1 flex-col p-3 md:p-5');
-    const score = fields[1][2](model.nota);
+    const score = grade(model.nota);
     const review = element('a', 'mt-3 text-center text-sm font-bold text-orange-700 underline', 'Ler review');
     review.href = model.review;
     const cta = element('a', 'mt-3 rounded-xl bg-brand-yellow px-2 py-3 text-center text-sm font-extrabold text-black hover:bg-yellow-300', 'Ver no Mercado Livre');
@@ -67,7 +199,7 @@
     cta.onclick = () => window.tdmAfiliado(cta);
     for (const link of [cta, review]) link.setAttribute('aria-label', link.textContent + ' · ' + model.nome);
     body.append(
-      element('span', 'text-xs font-bold uppercase tracking-wider text-orange-700', 'Produto ' + (index + 1)),
+      element('span', 'text-xs font-bold uppercase tracking-wider text-orange-700', 'Modelo ' + key.toUpperCase()),
       element('h3', 'mb-3 mt-1 flex-1 break-words font-extrabold md:text-2xl', model.nome),
       element('span', 'text-xs font-bold sm:text-sm', '★ ' + score + ' · ' + model.watts + ' W'),
       element('strong', 'mt-2 text-base font-black text-emerald-700 md:text-2xl', money(model.preco)),
@@ -77,137 +209,227 @@
     return box;
   }
 
-  function compareRows() {
-    const rows = $('tbody');
-    rows.replaceChildren();
-    const balance = pair.map(m => {
-      const box = element('div', 'rounded-xl bg-slate-50 p-4 text-sm');
-      box.append(element('h3', 'mb-2 font-bold', m.nome));
-      return box;
-    });
-    let matches = 0;
-    for (const [key, label, format, direction, pro, con] of fields) {
-      const values = pair.map(m => m[key]);
-      if (values.every(v => v == null)) continue;
-      // Para faixas, comparar somente o limite superior publicado.
-      const numbers = values.map(v => key === 'autonomia' ? Number(v?.match(/\d+/g)?.at(-1)) : v);
-      const diff = direction * (numbers[0] - numbers[1]);
-      const winner = diff > 0 ? 0 : diff < 0 ? 1 : -1;
-      const row = rows.insertRow();
-      row.className = 'border-t border-slate-200';
+  const fields = [
+    ['preco', 'Preço', money, -1],
+    ['nota', 'Nota', grade, 1],
+    ['watts', 'Potência', n => n + ' W', 1],
+    ['autonomia', 'Autonomia', String, 1],
+    ['cargaKg', 'Carga máxima', n => n + ' kg', 1],
+    ['velocidade', 'Velocidade', String],
+    ['bateria', 'Bateria', String],
+    ['freios', 'Freios', String],
+    ['partida', 'Partida', String]
+  ];
+
+  function compareRows(group) {
+    const row = $('thead tr');
+    row.replaceChildren(element('th', 'w-[25%] p-2 text-left', 'Critério'),
+      ...group.map(m => element('th', 'p-2', m.nome)));
+    for (const header of row.cells) header.scope = 'col';
+    $('table').classList.toggle('min-w-[440px]', group.length === 3);
+    const body = $('tbody');
+    body.replaceChildren();
+    for (const [key, label, format, direction] of fields) {
+      if (!group.some(m => m[key] != null)) continue;
+      const values = group.map(m => key === 'autonomia' ? range(m) : m[key]);
+      const valid = values.filter(Number.isFinite);
+      const best = direction === 1 ? Math.max(...valid) : Math.min(...valid);
+      const tr = body.insertRow();
+      tr.className = 'border-t border-slate-200';
       const title = element('th', 'p-2 text-left sm:p-4', label);
       title.scope = 'row';
-      row.append(title);
-      if (winner >= 0) matches++;
-      values.forEach((value, i) => {
-        const win = i === winner;
-        row.append(element('td', win ? 'bg-emerald-50 p-2 font-bold text-emerald-700' : 'p-2 text-brand-muted',
-          value == null ? '—' : (win ? '✓ ' : '') + format(value)));
-        if (winner >= 0) balance[i].append(element('p', win ? 'mt-1 text-emerald-700' : 'mt-1 text-brand-muted',
-          (win ? '+ ' + pro : '− ' + con) + ' · ' + format(value)));
+      tr.append(title);
+      group.forEach((m, i) => {
+        const winner = direction && values[i] === best && valid.some(n => n !== best);
+        const cell = element('td', winner ? 'bg-emerald-50 p-2 font-bold text-emerald-700' : 'p-2 text-brand-muted',
+          m[key] == null ? '—' : (winner ? '✓ ' : '') + format(m[key]));
+        tr.append(cell);
       });
     }
-    if (!matches) balance.forEach(box => box.append('Sem vantagem mensurável nos dados comuns.'));
-    $('#balanco').replaceChildren(...balance);
-    const [cheap, other] = [...pair].sort((a, b) => a.preco - b.preco);
-    const delta = other.preco - cheap.preco;
-    const cost = delta ? cheap.nome + ' custa ' + money(delta) + ' a menos.' : 'Os preços registrados são iguais.';
-    const score = cheap.nota === other.nota ? 'Há empate na avaliação editorial.' :
-      (cheap.nota > other.nota ? cheap : other).nome + ' tem a maior nota editorial.';
-    const range = pair.some(m => !m.autonomia) ? ' Falta confirmar a autonomia para comparar o alcance dos dois.' : '';
-    const verdict = delta && cheap.nota > other.nota
-      ? cheap.nome + ' combina a maior nota editorial com uma economia de ' + money(delta) + ' na compra.'
-      : cost + ' ' + score;
-    $('#resumo').textContent = verdict + range;
   }
+
+  function verdict(group, ranking) {
+    const byPrice = [...group].sort((a, b) => a.preco - b.preco);
+    const diff = byPrice.at(-1).preco - byPrice[0].preco;
+    $('#resumo').textContent = diff ? 'A diferença entre o menor e o maior preço é de ' + money(diff) + '.' :
+      'Os modelos têm o mesmo preço registrado.';
+    const profiles = $('#balanco');
+    profiles.replaceChildren();
+    function profile(title, items, detail) {
+      const box = element('div', 'rounded-xl bg-slate-50 p-4 text-sm');
+      box.append(element('h3', 'font-bold text-orange-700', title),
+        element('p', 'my-1 font-extrabold', items.map(m => m.nome).join(' e ')),
+        element('p', 'text-brand-muted', detail));
+      profiles.append(box);
+    }
+    profile('Para gastar menos na compra', byPrice.filter(m => m.preco === byPrice[0].preco),
+      'Menor preço registrado de ' + money(byPrice[0].preco) + '.');
+    const ranges = group.filter(m => Number.isFinite(range(m)));
+    const maxKm = Math.max(...ranges.map(range));
+    const missing = group.filter(m => !ranges.includes(m));
+    profile('Para rodar mais entre recargas', ranges.filter(m => range(m) === maxKm),
+      (ranges.length ? 'Alcance declarado de até ' + maxKm + ' km. ' : '') +
+      (missing.length ? 'Sem alcance confirmado para ' + missing.map(m => m.nome).join(' e ') + '.' : 'O alcance real varia com o percurso e a carga.'));
+    const maxW = Math.max(...group.map(m => m.watts));
+    profile('Para priorizar potência', group.filter(m => m.watts === maxW),
+      maxW + ' W de potência. Em subidas, considere também o peso transportado e o torque.');
+    const months = ranking[0]?.months;
+    profile('Para recuperar o investimento antes', months ? ranking.filter(r => r.months === months).map(r => r.model) : [],
+      !ranking.length ? 'Confira os campos do simulador.' : !months ? 'Sem economia mensal nesse cenário.' :
+      'Retorno estimado em ' + months + (months === 1 ? ' mês' : ' meses') + ' com os valores do simulador.');
+  }
+
+  const modes = {
+    app: ['App (R$/km)', '2.30', 1],
+    carro: ['Gasolina (R$/L)', '6.30', 11],
+    moto: ['Gasolina (R$/L)', '6.30', 35],
+    onibus: ['Passagem (R$)', '5.00', 1]
+  };
 
   function simulate(fromUser) {
     clearTimeout(timer);
+    const group = selectedModels();
     const out = $('#retorno');
     if (!$('#trajeto').checkValidity()) {
-      out.textContent = 'Informe a distância e de 1 a 31 dias de uso.';
+      out.textContent = 'Confira os valores. Informe de 1 a 31 dias e consumo maior que zero.';
+      verdict(group, []);
       return;
     }
     const km = $('#km').valueAsNumber;
     const days = $('#dias').valueAsNumber;
     const mode = $('#modo').value;
-    const rates = { app: 2.30, carro: 6.30 / 11, moto: 6.30 / 35 };
-    const current = mode === 'onibus' ? (km ? 2 * 5 * days : 0) : km * days * rates[mode];
-    const savings = current - km * days * 0.025 * 0.95;
-    out.replaceChildren(...pair.map(m => {
-      const box = element('div', 'rounded-xl border border-slate-200 bg-slate-50 p-4');
-      const months = savings > 0 ? Math.ceil(m.preco / savings) : 0;
-      box.append(element('h3', 'font-bold', m.nome),
-        element('p', 'my-1 text-lg font-extrabold', money(savings) + '/mês'),
-        element('p', 'text-sm text-brand-muted', months ? 'Retorno em ' + months + (months === 1 ? ' mês' : ' meses') : 'Sem retorno nesse cenário'));
-      return box;
-    }));
+    const base = $('#base').valueAsNumber;
+    const current = mode === 'onibus' ? (km ? 2 * days * base : 0) : km * days * base / modes[mode][2];
+    const energy = km * days * $('#consumo').valueAsNumber / 1000 * $('#tarifa').valueAsNumber;
+    const savings = Math.round(100 * (current - energy)) / 100;
+    const ranking = group.map(model => ({
+      model, months: savings > 0 ? Math.ceil(model.preco / savings) : null
+    })).sort((a, b) => a.months - b.months);
+    const result = savings >= 0 ? 'Economia mensal de ' : 'Custo adicional mensal de ';
+    out.replaceChildren(element('p', 'mb-2 text-sm text-brand-muted', result + money(Math.abs(savings)) +
+      ' por modelo. Energia estimada em ' + money(energy) + ' por mês.'));
+    ranking.forEach(({ model, months }) => {
+      const pos = ranking.findIndex(entry => entry.months === months) + 1;
+      const row = element('div', 'flex flex-wrap justify-between gap-2 rounded-xl bg-slate-50 p-3 text-sm');
+      row.append(element('strong', '', (months ? pos + 'º · ' : '') + model.nome),
+        element('span', 'font-bold text-emerald-700', months ? months + (months === 1 ? ' mês' : ' meses') : 'Sem retorno'));
+      out.append(row);
+    });
+    verdict(group, ranking);
     if (fromUser) timer = setTimeout(() => window.gtag('event', 'calculadora_economia', {
-      produto: pair.map(m => m.slug).join('_vs_'), modo: mode, km_dia: km, dias_mes: days, economia_mensal: Math.round(savings)
+      produto: group.map(m => m.slug).join('_vs_'), modo: mode, km_dia: km, dias_mes: days, economia_mensal: Math.round(savings)
     }), 1500);
   }
 
-  function render(a, b) {
-    notice.textContent = '';
-    pair = [catalog.get(a), catalog.get(b)];
-    pair.forEach((m, i) => {
-      inputs[i].value = m.nome;
-      $('thead tr').cells[i + 1].textContent = m.nome;
-    });
-    $('#cards').replaceChildren(...pair.map(card));
-    compareRows();
-    simulate(false);
-    $('#resultado').hidden = false;
+  function render(message) {
+    clearTimeout(timer);
+    updatePickers();
     const url = new URL(location.href);
-    url.searchParams.set('a', a);
-    url.searchParams.set('b', b);
-    history.replaceState(null, '', url);
-    for (const pill of document.querySelectorAll('#rapidos button')) {
-      pill.setAttribute('aria-pressed', pill.dataset.pair === a + '/' + b);
+    for (const key of slots) {
+      if (selected.has(key)) url.searchParams.set(key, selected.get(key).slug);
+      else url.searchParams.delete(key);
     }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    const group = selectedModels();
+    for (const pill of document.querySelectorAll('#rapidos button')) {
+      pill.setAttribute('aria-pressed', pill.dataset.pair === group.map(m => m.slug).join('/'));
+    }
+    notice.textContent = message + (group.length < 2 ? ' Escolha pelo menos dois modelos.' : '');
+    $('#resultado').hidden = group.length < 2;
+    if (group.length < 2) return;
+    $('#cards').className = 'grid gap-3 md:gap-5 ' + (group.length === 3 ? 'sm:grid-cols-3' : 'grid-cols-2');
+    $('#cards').replaceChildren(...slots.filter(key => selected.has(key)).map(key => card(selected.get(key), key)));
+    compareRows(group);
+    simulate(false);
   }
 
   function init(data) {
-    catalog = new Map(Object.entries(data).map(([slug, m]) => [slug, { ...m, slug }]));
-    const models = [...catalog.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    for (const m of models) $('#modelos').append(new Option(m.nome, m.nome));
+    catalog = new Map(Object.entries(data).map(([slug, m]) => [slug, {
+      ...m, slug, search: normalize([m.nome, m.marca, slug, m.watts + 'W'].join(' '))
+    }]));
+    models = [...catalog.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    if (models.length < 2) throw new Error('Catálogo incompleto');
+    for (const [key, label] of Object.entries(categories)) {
+      const total = models.filter(m => key === 'todos' || key === m.categoria).length;
+      const button = element('button', 'rounded-full border border-slate-200 px-3 py-2 text-xs font-bold hover:border-orange-500 aria-pressed:border-orange-500 aria-pressed:bg-orange-50 aria-pressed:text-orange-700', label + ' · ' + total);
+      button.value = key;
+      button.onclick = () => setCategory(key);
+      $('#filtros').append(button);
+    }
+    setCategory('todos');
+    slots.forEach(makePicker);
+    for (const type of ['pointerdown', 'focusin']) {
+      document.addEventListener(type, event => {
+        if (active && !active.root.contains(event.target)) closePicker();
+      });
+    }
+    $('#trocar').onclick = () => {
+      const a = selected.get('a'), b = selected.get('b');
+      selected.delete('a');
+      selected.delete('b');
+      if (a) selected.set('b', a);
+      if (b) selected.set('a', b);
+      render('Posições A e B trocadas.');
+    };
+    $('#limpar').onclick = () => {
+      selected.clear();
+      third = false;
+      setCategory('todos');
+      render('Seleção limpa.');
+      $('#a').focus();
+    };
+    $('#terceiro').onclick = () => {
+      third = !third;
+      selected.delete('c');
+      render(third ? 'Escolha o terceiro modelo.' : 'Terceira posição removida.');
+      if (third) pickers.get('c').open();
+    };
     for (const [a, b, label] of shortcuts) {
       if (!catalog.has(a) || !catalog.has(b)) continue;
       const pill = element('button', 'rounded-full border border-slate-300 bg-white px-3 py-2 hover:border-orange-500 aria-pressed:border-orange-500 aria-pressed:bg-orange-50 aria-pressed:text-orange-700', label);
       pill.dataset.pair = a + '/' + b;
-      pill.onclick = () => render(a, b);
+      pill.onclick = () => {
+        selected.clear();
+        third = false;
+        setCategory('todos');
+        selected.set('a', catalog.get(a));
+        selected.set('b', catalog.get(b));
+        render(label + '.');
+      };
       $('#rapidos').append(pill);
     }
-    for (const input of inputs) input.onfocus = () => input.select();
-    $('#duelo button').disabled = false;
-    $('#duelo').onsubmit = event => {
-      event.preventDefault();
-      const [a, b] = inputs.map(input => {
-        const q = normalize(input.value);
-        const found = models.filter(m => normalize(m.nome).includes(q));
-        return found.find(m => normalize(m.nome) === q)?.slug || (found.length === 1 && found[0].slug);
-      });
-      if (!a || !b) notice.textContent = 'Selecione um modelo da lista em cada campo.';
-      else if (a === b) notice.textContent = 'Escolha dois modelos diferentes.';
-      else render(a, b);
-    };
     $('#trajeto').onsubmit = event => event.preventDefault();
-    $('#trajeto').oninput = () => simulate(true);
+    $('#trajeto').oninput = event => {
+      if (event.target === $('#modo')) {
+        const [unit, base] = modes[event.target.value];
+        $('#unidade').textContent = unit;
+        $('#base').value = base;
+      }
+      simulate(true);
+    };
     $('#copiar').onclick = async () => {
       try {
         await navigator.clipboard.writeText(location.href);
-        notice.textContent = 'Link do duelo copiado.';
+        notice.textContent = 'Link da comparação copiado.';
       } catch {
-        notice.textContent = 'Copie o link da barra de endereço para compartilhar este duelo.';
+        notice.textContent = 'Copie o link da barra de endereço para compartilhar a comparação.';
       }
     };
     const params = new URLSearchParams(location.search);
-    const a = params.get('a'), b = params.get('b');
-    if (catalog.has(a) && catalog.has(b) && a !== b) render(a, b);
-    else {
-      render(...shortcuts[0]);
-      if (a !== null || b !== null) notice.textContent = 'Duelo inválido. Exibindo X13 EX e X13 Max.';
+    let invalid = false;
+    for (const key of slots) {
+      if (!params.has(key)) continue;
+      const model = catalog.get(params.get(key));
+      if (model && !selectedModels().includes(model)) selected.set(key, model);
+      else invalid = true;
     }
+    if (!selected.size && !invalid) {
+      const example = shortcuts.find(([a, b]) => catalog.has(a) && catalog.has(b));
+      selected.set('a', example ? catalog.get(example[0]) : models[0]);
+      selected.set('b', example ? catalog.get(example[1]) : models[1]);
+    }
+    third = selected.has('c');
+    render(invalid ? 'Modelos repetidos ou desconhecidos foram ignorados.' : 'Clique em um modelo para trocar.');
   }
 
   fetch('/assets/data/comparador-modelos.json')

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F8FAFC">
   <title>Comparador de bicicletas, patinetes, scooters e motos elétricas | Tudo de Melhor</title>
-  <meta name="description" content="Compare dois modelos de mobilidade elétrica por preço, nota editorial, potência e autonomia. Simule a economia mensal e o prazo de retorno de cada opção.">
+  <meta name="description" content="Compare até três modelos de mobilidade elétrica por preço, nota editorial, potência e autonomia. Simule a economia mensal e o prazo de retorno de cada opção.">
   <link rel="canonical" href="https://www.tudodemelhor.com.br/comparador">
   <meta property="og:url" content="https://www.tudodemelhor.com.br/comparador">
   <meta property="og:site_name" content="Tudo de Melhor">
@@ -58,42 +58,42 @@
     <div class="mx-auto max-w-5xl px-4 py-6">
       <nav aria-label="Caminho" class="text-sm text-brand-muted"><a href="/">Início</a> / Comparador</nav>
       <h1 class="mt-5 text-3xl font-black tracking-tight md:text-4xl">Comparador de <span class="text-orange-600">mobilidade elétrica</span></h1>
-      <p class="mt-2 text-brand-muted">Escolha duas bicicletas, scooters, motos ou patinetes e veja quanto cada opção custa na sua rotina.</p>
-      <form id="duelo" class="glass mt-5 grid items-end gap-2 p-4 md:grid-cols-[1fr_auto_1fr_auto] md:gap-4">
-        <label class="text-sm font-bold">Produto 1
-          <input type="search" list="modelos" id="a" required autocomplete="off" placeholder="Buscar modelo" class="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-base">
-        </label>
-        <span class="self-center text-center font-black italic text-orange-700 md:mt-6">VS</span>
-        <label class="text-sm font-bold">Produto 2
-          <input type="search" list="modelos" id="b" required autocomplete="off" placeholder="Buscar modelo" class="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50 p-3 text-base">
-        </label>
-        <datalist id="modelos"></datalist>
-        <button disabled class="rounded-xl bg-brand-yellow px-7 py-3 font-extrabold text-black hover:bg-yellow-300 disabled:opacity-50">Comparar</button>
-      </form>
+      <p class="mt-2 text-brand-muted">Escolha dois ou três modelos. Compare preços, ficha técnica e o tempo para recuperar o investimento.</p>
+      <section class="glass relative z-20 mt-5 p-4 md:p-5" aria-label="Escolha dos modelos">
+        <div id="filtros" role="group" aria-label="Filtrar opções por categoria" class="flex flex-wrap gap-2"></div>
+        <div id="slots" class="mt-4 grid gap-3"></div>
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-sm font-bold">
+          <button id="terceiro" class="rounded-xl border border-orange-300 bg-orange-50 px-3 py-2 text-orange-700">+ Adicionar 3º modelo</button>
+          <button id="trocar" class="rounded-xl px-3 py-2 hover:bg-slate-100 disabled:opacity-50">Trocar A ↔ B</button>
+          <button id="limpar" class="ml-auto rounded-xl px-3 py-2 text-brand-muted hover:bg-slate-100">Limpar</button>
+        </div>
+        <p role="status" aria-live="polite" id="aviso" class="mt-2 min-h-[1.25rem] text-sm text-brand-muted">Carregando modelos…</p>
+      </section>
       <div id="rapidos" class="mt-4 flex flex-wrap items-center gap-2 text-xs font-bold">
         <span>Duelos rápidos</span>
       </div>
-      <p role="status" id="aviso" class="mt-2 text-sm font-semibold text-orange-700">Carregando modelos…</p>
       <noscript>Ative o JavaScript para comparar os modelos ou consulte as <a href="/reviews">reviews</a>.</noscript>
       <div id="resultado" hidden>
         <div class="my-4 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-xl font-extrabold">Preço e nota editorial</h2>
-          <button id="copiar" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold">Copiar link do duelo</button>
+          <button id="copiar" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold">Copiar link da comparação</button>
         </div>
-        <div id="cards" class="grid grid-cols-2 gap-3 md:gap-5"></div>
+        <div id="cards"></div>
         <p class="mt-3 text-xs text-brand-muted">Preços registrados nas reviews, sujeitos a alteração. Podemos receber comissão pelas compras nos links.</p>
         <section class="glass mt-6 overflow-hidden">
           <h2 class="p-4 text-xl font-extrabold">Ficha técnica</h2>
-          <table class="w-full table-fixed break-words text-center text-xs sm:text-sm">
-            <thead class="bg-slate-800 text-white"><tr><th scope="col" class="w-[30%] p-2 text-left">Critério</th><th class="p-1" scope="col"></th><th class="p-1" scope="col"></th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <p class="border-t p-4 text-xs text-brand-muted">✓ indica menor preço, maior nota, potência, carga ou autonomia máxima declarada. Autonomia varia com o uso. Traço indica dado sem confirmação. Empates e medidas sem vantagem clara ficam sem destaque.</p>
+          <div class="overflow-x-auto" role="region" aria-label="Tabela de comparação" tabindex="0">
+            <table class="w-full table-fixed break-words text-center text-xs sm:text-sm">
+              <thead class="bg-slate-800 text-white"><tr></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="border-t p-4 text-xs text-brand-muted">✓ indica menor preço, maior nota, potência, carga ou autonomia máxima declarada. Autonomia varia com o uso. Traço indica dado sem confirmação. Só comparamos valores informados. Se todos os valores conhecidos forem iguais, a linha fica sem destaque.</p>
         </section>
         <section class="glass mt-6 p-4 md:p-6">
           <h2 class="text-xl font-extrabold">Veredito comparativo</h2>
           <p id="resumo" class="my-3 text-brand-muted"></p>
-          <div id="balanco" class="grid gap-4 sm:grid-cols-2"></div>
+          <div id="balanco" class="grid gap-3 sm:grid-cols-2"></div>
         </section>
         <section id="economia" class="glass mt-6 p-4 md:p-6">
           <h2 class="text-xl font-extrabold">Em quanto tempo a compra se paga?</h2>
@@ -104,11 +104,15 @@
                 <option value="moto">Moto a gasolina</option><option value="onibus">Ônibus</option>
               </select>
             </label>
-            <label>Km por dia<input id="km" type="number" min="0" step="any" required value="20" class="mt-1 w-full rounded-xl border p-3"></label>
+            <label>Km por dia<input id="km" type="number" min="0" max="1000" step="any" required value="20" class="mt-1 w-full rounded-xl border p-3"></label>
             <label>Dias por mês<input id="dias" type="number" min="1" max="31" required value="22" class="mt-1 w-full rounded-xl border p-3"></label>
+            <label>Consumo (Wh/km)<input id="consumo" type="number" min="0.01" max="10000" step="any" required value="25" class="mt-1 w-full rounded-xl border p-3"></label>
+            <label>Energia (R$/kWh)<input id="tarifa" type="number" min="0" max="100" step="any" required value="0.95" class="mt-1 w-full rounded-xl border p-3"></label>
+            <label><span id="unidade">App (R$/km)</span><input id="base" type="number" min="0" max="1000" step="any" required value="2.30" class="mt-1 w-full rounded-xl border p-3"></label>
           </form>
-          <div id="retorno" aria-live="polite" class="grid gap-3 sm:grid-cols-2"></div>
-          <p class="mt-4 text-sm text-brand-muted">O simulador usa o mesmo consumo estimado para ambos (0,025 kWh/km a R$ 0,95/kWh). O preço de compra determina a diferença no prazo. App a R$ 2,30/km, ônibus a duas passagens de R$ 5 por dia ou gasolina a R$ 6,30/L com 11 km/L no carro e 35 km/L na moto. Não inclui manutenção nem juros.</p>
+          <h3 class="mb-3 font-bold">Ranking de retorno do investimento</h3>
+          <div id="retorno" aria-live="polite" class="space-y-2"></div>
+          <p class="mt-4 text-sm text-brand-muted">Estimativa com o mesmo consumo elétrico para todos os modelos. O prazo considera o preço registrado dividido pela economia mensal, arredondado para cima. Usamos duas passagens por dia, 11 km/L no carro ou 35 km/L na moto. Juros e manutenção ficam de fora.</p>
           <p class="mt-2 text-[11px] text-brand-dim">Premissas do portal. Consulte preços na <a class="underline" href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos" target="_blank" rel="noopener noreferrer">ANP</a>, tarifas na <a class="underline" href="https://www.gov.br/aneel/pt-br/assuntos/tarifas" target="_blank" rel="noopener noreferrer">ANEEL</a> e dados de consumo no <a class="underline" href="https://www.gov.br/inmetro/pt-br" target="_blank" rel="noopener noreferrer">INMETRO</a>.</p>
         </section>
       </div>
@@ -156,5 +160,6 @@
       © <span id="y"></span> tudodemelhor.com.br — Conteúdo editorial independente.
     </div>
   </footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
 </body>
 </html>
