@@ -4,13 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F8FAFC">
-  <title>Comparador de bicicletas, patinetes, scooters e motos elétricas | Tudo de Melhor</title>
-  <meta name="description" content="Compare até três modelos de mobilidade elétrica por preço, nota editorial, potência e autonomia. Simule a economia mensal e o prazo de retorno de cada opção.">
+  <title>Comparador de mobilidade elétrica e payback | Tudo de Melhor</title>
+  <meta name="description" content="Compare bicicletas, scooters e patinetes elétricos por preço, potência e autonomia. Calcule o payback de uma moto elétrica com os custos do seu trajeto.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.tudodemelhor.com.br/comparador">
   <meta property="og:url" content="https://www.tudodemelhor.com.br/comparador">
   <meta property="og:site_name" content="Tudo de Melhor">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Comparador de mobilidade elétrica">
+  <meta property="og:title" content="Comparador de mobilidade elétrica e payback | Tudo de Melhor">
+  <meta property="og:description" content="Compare bicicletas, scooters e patinetes elétricos por preço, potência e autonomia. Calcule o payback de uma moto elétrica com os custos do seu trajeto.">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comparador de mobilidade elétrica e payback | Tudo de Melhor">
+  <meta name="twitter:description" content="Compare bicicletas, scooters e patinetes elétricos por preço, potência e autonomia. Calcule o payback de uma moto elétrica com os custos do seu trajeto.">
+  <meta name="twitter:image" content="https://www.tudodemelhor.com.br/assets/produtos/LP/x13-max-capa-poster.webp">
   <meta property="og:image" content="https://www.tudodemelhor.com.br/assets/produtos/LP/x13-max-capa-poster.webp">
   <link rel="preload" as="image" href="/assets/produtos/LP/x13-max-capa-poster.webp" fetchpriority="high">
   <link rel="icon" href="/assets/ui/logo-site/logo-tudo-melhor.jpeg">
@@ -34,31 +41,112 @@
   </script>
   <script defer src="/js/comparador.js"></script>
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@graph":[
-      {"@type":"Organization","@id":"https://www.tudodemelhor.com.br/#organization","name":"Tudo de Melhor","url":"https://www.tudodemelhor.com.br/"},
-      {"@type":"WebSite","@id":"https://www.tudodemelhor.com.br/#website","name":"Tudo de Melhor","url":"https://www.tudodemelhor.com.br/","publisher":{"@id":"https://www.tudodemelhor.com.br/#organization"}},
-      {"@type":"WebPage","@id":"https://www.tudodemelhor.com.br/comparador","name":"Comparador de mobilidade elétrica","inLanguage":"pt-BR","isPartOf":{"@id":"https://www.tudodemelhor.com.br/#website"},"breadcrumb":{"@id":"https://www.tudodemelhor.com.br/comparador#breadcrumb"}},
-      {"@type":"BreadcrumbList","@id":"https://www.tudodemelhor.com.br/comparador#breadcrumb","itemListElement":[
-        {"@type":"ListItem","position":1,"name":"Início","item":"https://www.tudodemelhor.com.br/"},
-        {"@type":"ListItem","position":2,"name":"Comparador","item":"https://www.tudodemelhor.com.br/comparador"}]}
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tudodemelhor.com.br/#organization",
+      "name": "Tudo de Melhor",
+      "url": "https://www.tudodemelhor.com.br/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tudodemelhor.com.br/#website",
+      "name": "Tudo de Melhor",
+      "url": "https://www.tudodemelhor.com.br/",
+      "publisher": {
+        "@id": "https://www.tudodemelhor.com.br/#organization"
+      },
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.tudodemelhor.com.br/comparador",
+      "name": "Comparador de mobilidade elétrica",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://www.tudodemelhor.com.br/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://www.tudodemelhor.com.br/comparador#breadcrumb"
+      },
+      "url": "https://www.tudodemelhor.com.br/comparador",
+      "description": "Compare bicicletas, scooters e patinetes elétricos por preço, potência e autonomia. Calcule o payback de uma moto elétrica com os custos do seu trajeto.",
+      "dateModified": "2026-12-23",
+      "image": "https://www.tudodemelhor.com.br/assets/produtos/LP/x13-max-capa-poster.webp"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.tudodemelhor.com.br/comparador#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.tudodemelhor.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comparador",
+          "item": "https://www.tudodemelhor.com.br/comparador"
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body class="bg-brand-bg text-ink">
-  <header class="border-b border-slate-200 bg-white">
-    <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm font-bold">
-      <a href="/" class="flex items-center gap-2"><img src="/assets/ui/logo-site/logo-tudo-melhor.jpeg" alt="" width="40" height="40">Tudo de Melhor</a>
-      <div class="flex gap-4"><a href="/categorias">Categorias</a><a href="/reviews">Reviews</a><a href="/guias">Guias</a></div>
-    </nav>
+  <header id="site-header" class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 lg:h-20 max-w-7xl items-center gap-4 px-4 lg:gap-4 xl:gap-8">
+      <a href="/" class="flex shrink-0 items-center gap-3 transition hover:opacity-90" aria-label="Tudo de Melhor — início">
+        <div class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-brand-bg shadow-glow-orange lg:h-12 lg:w-12">
+          <img src="/assets/ui/logo-site/logo-tudo-melhor.jpeg" alt="Logo Tudo de Melhor" class="h-full w-full object-cover" width="48" height="48">
+        </div>
+        <div class="flex flex-col justify-center">
+          <span class="text-base font-black uppercase leading-tight tracking-wider text-ink lg:text-lg">Tudo De</span>
+          <span class="text-base font-black uppercase leading-tight tracking-wider text-orange-700 lg:text-lg">Melhor</span>
+        </div>
+      </a>
+      <button id="nav-toggle" aria-controls="mobile-nav" type="button" class="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand-border bg-white lg:hidden" aria-label="Abrir menu" aria-expanded="false">
+        <span class="flex flex-col gap-1.5"><span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span></span>
+      </button>
+      <nav id="site-nav" class="hidden flex-1 items-center justify-center gap-3 xl:gap-7 text-sm font-medium text-brand-muted lg:flex">
+        <a href="/#categorias" class="transition hover:text-ink">Categorias</a>
+        <a href="/categorias" class="transition hover:text-ink">Rankings</a>
+        <a href="/guias" class="transition hover:text-ink">Guias</a>
+        <a href="/reviews" class="transition hover:text-ink">Reviews</a>
+        <a href="/comparador" class="rounded-full border border-orange-300 bg-orange-50 px-3 py-2 font-bold text-orange-700 hover:border-orange-500">Comparador</a>
+        <a href="/#ofertas" class="font-bold text-orange-700 shadow-glow transition hover:text-ink">Melhores Ofertas</a>
+      </nav>
+      <div class="hidden items-center gap-4 lg:flex">
+        <form action="/reviews" method="get" role="search">
+          <label class="relative">
+            <span class="sr-only">Buscar</span>
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <input type="search" name="q" placeholder="Buscar" class="h-11 w-44 rounded-full border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-ink outline-none backdrop-blur-sm placeholder:text-slate-400 focus:border-orange-400 focus:bg-white xl:w-52">
+          </label>
+        </form>
+      </div>
+    </div>
+    <div id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+      <nav class="flex flex-col gap-1 text-sm">
+        <a href="/#categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Categorias</a>
+        <a href="/categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Rankings</a>
+        <a href="/guias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Guias</a>
+        <a href="/reviews" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Reviews</a>
+        <a href="/comparador" class="rounded-lg border border-orange-300 bg-orange-50 px-3 py-3 font-bold text-orange-700 hover:border-orange-500">Comparador</a>
+        <a href="/#ofertas" class="rounded-lg px-3 py-3 font-bold text-orange-700">Melhores Ofertas</a>
+      </nav>
+    </div>
   </header>
   <main class="bg-gradient-to-b from-orange-50 via-brand-bg to-brand-bg">
     <div class="mx-auto max-w-5xl px-4 py-6">
       <nav aria-label="Caminho" class="text-sm text-brand-muted"><a href="/">Início</a> / Comparador</nav>
       <h1 class="mt-5 text-3xl font-black tracking-tight md:text-4xl">Comparador de <span class="text-orange-600">mobilidade elétrica</span></h1>
-      <p class="mt-2 text-brand-muted">Escolha dois ou três modelos. Compare preços, ficha técnica e o tempo para recuperar o investimento.</p>
+      <p class="mt-2 text-brand-muted">Compare até três bicicletas, scooters, patinetes ou motos elétricas. Use o simulador para calcular o payback no seu trajeto.</p>
       <section class="glass relative z-20 mt-5 p-4 md:p-5" aria-label="Escolha dos modelos">
         <div id="filtros" role="group" aria-label="Filtrar opções por categoria" class="flex flex-wrap gap-2"></div>
         <div id="slots" class="mt-4 grid gap-3"></div>
@@ -78,7 +166,10 @@
           <h2 class="text-xl font-extrabold">Preço e nota editorial</h2>
           <button id="copiar" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-bold">Copiar link da comparação</button>
         </div>
+        <div id="criterios" role="group" aria-label="Realçar modelos por critério" class="mb-3 flex flex-wrap gap-2"></div>
+        <p id="destaque" class="mb-4 text-sm font-semibold text-brand-muted" aria-live="polite"></p>
         <div id="cards"></div>
+        <p class="mt-3 text-xs text-brand-muted">As barras mostram a proporção de cada valor em relação ao maior do grupo. Preços e prazos menores são melhores.</p>
         <p class="mt-3 text-xs text-brand-muted">Preços registrados nas reviews, sujeitos a alteração. Podemos receber comissão pelas compras nos links.</p>
         <section class="glass mt-6 overflow-hidden">
           <h2 class="p-4 text-xl font-extrabold">Ficha técnica</h2>
@@ -92,10 +183,10 @@
         </section>
         <section class="glass mt-6 p-4 md:p-6">
           <h2 class="text-xl font-extrabold">Veredito comparativo</h2>
-          <p id="resumo" class="my-3 text-brand-muted"></p>
+          <p id="resumo" class="my-4 rounded-xl bg-slate-800 p-4 font-bold text-white"></p>
           <div id="balanco" class="grid gap-3 sm:grid-cols-2"></div>
         </section>
-        <section id="economia" class="glass mt-6 p-4 md:p-6">
+        <section id="economia" class="glass scroll-mt-28 mt-6 p-4 md:p-6">
           <h2 class="text-xl font-extrabold">Em quanto tempo a compra se paga?</h2>
           <form id="trajeto" class="my-4 grid grid-cols-2 gap-3 text-sm font-bold sm:grid-cols-3">
             <label class="col-span-2 sm:col-span-1">Transporte atual
@@ -109,10 +200,13 @@
             <label>Consumo (Wh/km)<input id="consumo" type="number" min="0.01" max="10000" step="any" required value="25" class="mt-1 w-full rounded-xl border p-3"></label>
             <label>Energia (R$/kWh)<input id="tarifa" type="number" min="0" max="100" step="any" required value="0.95" class="mt-1 w-full rounded-xl border p-3"></label>
             <label><span id="unidade">App (R$/km)</span><input id="base" type="number" min="0" max="1000" step="any" required value="2.30" class="mt-1 w-full rounded-xl border p-3"></label>
+            <label id="campo-combustivel" hidden>Rendimento (km/L)<input id="rendimento" type="number" min="0.1" max="500" step="any" required disabled value="11" class="mt-1 w-full rounded-xl border p-3"></label>
           </form>
           <h3 class="mb-3 font-bold">Ranking de retorno do investimento</h3>
-          <div id="retorno" aria-live="polite" class="space-y-2"></div>
-          <p class="mt-4 text-sm text-brand-muted">Estimativa com o mesmo consumo elétrico para todos os modelos. O prazo considera o preço registrado dividido pela economia mensal, arredondado para cima. Usamos duas passagens por dia, 11 km/L no carro ou 35 km/L na moto. Juros e manutenção ficam de fora.</p>
+          <div id="retorno" aria-live="polite" aria-atomic="true" class="space-y-2"></div>
+          <p class="mt-4 text-sm text-brand-muted">O custo mensal de energia é a distância diária × dias de uso × consumo em Wh/km ÷ 1.000 × tarifa em R$/kWh. Usamos o mesmo consumo para todos os modelos.</p>
+          <p class="mt-2 text-sm text-brand-muted">Para o transporte atual, multiplicamos os km mensais pela tarifa do app, ou dividimos os km mensais pelo rendimento em km/L e multiplicamos pelo preço do litro. No ônibus, contamos duas passagens por dia de uso.</p>
+          <p class="mt-2 text-sm text-brand-muted">Arredondamos os dois custos mensais para centavos e subtraímos a energia do custo atual. O payback é o preço registrado dividido pela economia mensal positiva, arredondado para cima em meses inteiros. Juros e manutenção ficam de fora.</p>
           <p class="mt-2 text-[11px] text-brand-dim">Premissas do portal. Consulte preços na <a class="underline" href="https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos" target="_blank" rel="noopener noreferrer">ANP</a>, tarifas na <a class="underline" href="https://www.gov.br/aneel/pt-br/assuntos/tarifas" target="_blank" rel="noopener noreferrer">ANEEL</a> e dados de consumo no <a class="underline" href="https://www.gov.br/inmetro/pt-br" target="_blank" rel="noopener noreferrer">INMETRO</a>.</p>
         </section>
       </div>
@@ -133,6 +227,7 @@
           <a href="/" class="hover:text-orange-600">Home</a>
           <a href="/categorias" class="hover:text-orange-600">Rankings</a>
           <a href="/guias" class="hover:text-orange-600">Guias</a>
+          <a href="/comparador" class="font-bold text-orange-700 hover:text-orange-500">Comparador</a>
           <a href="/reviews" class="hover:text-orange-600">Reviews</a>
           <a href="/#metodologia" class="hover:text-orange-600">Metodologia</a>
         </div>

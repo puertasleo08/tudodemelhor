@@ -3,6 +3,55 @@
 @tailwind utilities;
 
 @layer components {
+  .hide-category-scrollbar::-webkit-scrollbar { display: none; }
+  .vs-criterion {
+    @apply rounded-full border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-ink;
+  }
+  .vs-criterion[aria-pressed="true"] {
+    @apply border-slate-800 bg-slate-800 text-white shadow-soft;
+  }
+  .vs-panel {
+    @apply rounded-2xl border-2 border-slate-200 bg-white shadow-soft;
+  }
+  .vs-winner {
+    @apply border-orange-500 bg-orange-50 shadow-glow-orange;
+  }
+  .vs-badge {
+    @apply flex min-h-[3rem] items-center justify-center bg-slate-800 px-2 py-2 text-center text-xs font-extrabold text-white sm:text-sm;
+  }
+  .vs-winner .vs-badge {
+    @apply bg-orange-800;
+  }
+  .vs-track {
+    @apply mt-2 h-2 overflow-hidden rounded-full bg-slate-200;
+  }
+  .vs-fill {
+    @apply h-full rounded-full bg-slate-600;
+  }
+  .vs-winner .vs-fill {
+    @apply bg-orange-600;
+  }
+  .vs-column {
+    box-shadow: inset 2px 0 #fb923c, inset -2px 0 #fb923c;
+  }
+  @media (hover: hover) {
+    .vs-panel:hover, .vs-criterion:hover {
+      @apply border-orange-500 shadow-glow-orange;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .vs-panel, .vs-badge, .vs-criterion, .vs-fill {
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    #cards .vs-fill { transform-origin: left; animation: vs-grow .35s ease-out; }
+    @keyframes vs-grow { from { transform: scaleX(0); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #resultado *, #slots *, #site-header * { animation: none; transition: none; }
+  }
+}
+
+@layer components {
   .prose {
     @apply text-base leading-relaxed text-brand-muted;
   }
