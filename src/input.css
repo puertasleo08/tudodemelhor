@@ -4,44 +4,93 @@
 
 @layer components {
   .hide-category-scrollbar::-webkit-scrollbar { display: none; }
+  #site-header {
+    @apply font-sans;
+  }
+  #site-header #site-nav {
+    white-space: nowrap;
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    #site-header > div:first-child {
+      @apply flex-wrap justify-between gap-y-1 py-2;
+      height: auto;
+    }
+    #site-header #site-nav {
+      @apply order-last justify-between py-1;
+      flex: 0 0 100%;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1120px) {
+    #site-header #site-nav {
+      gap: 0.65rem;
+      font-size: 0.8125rem;
+    }
+  }
   .vs-criterion {
-    @apply rounded-full border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-ink;
+    @apply rounded-full border-2 border-slate-300 bg-white px-4 py-2.5 font-sans text-sm font-extrabold text-ink shadow-sm;
   }
   .vs-criterion[aria-pressed="true"] {
-    @apply border-slate-800 bg-slate-800 text-white shadow-soft;
+    @apply border-slate-900 bg-slate-900 text-white shadow-soft;
+  }
+  .vs-criterion:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-orange-600;
   }
   .vs-panel {
-    @apply rounded-2xl border-2 border-slate-200 bg-white shadow-soft;
+    @apply rounded-2xl border-2 border-slate-200 bg-white font-sans shadow-soft;
+  }
+  #balanco .vs-panel {
+    @apply border-t-4 border-t-emerald-500;
+  }
+  #balanco .vs-selected {
+    @apply border-emerald-600 bg-emerald-50;
   }
   .vs-winner {
-    @apply border-orange-500 bg-orange-50 shadow-glow-orange;
+    @apply border-emerald-500 bg-emerald-50 shadow-glow-emerald;
   }
   .vs-badge {
-    @apply flex min-h-[3rem] items-center justify-center bg-slate-800 px-2 py-2 text-center text-xs font-extrabold text-white sm:text-sm;
+    @apply flex min-h-[3.25rem] items-center justify-center gap-2 bg-slate-800 px-2 py-2 text-center font-sans text-xs font-extrabold text-white sm:text-sm;
   }
   .vs-winner .vs-badge {
-    @apply bg-orange-800;
+    @apply bg-emerald-800 text-white;
+  }
+  .vs-label {
+    @apply inline-flex items-center gap-2 rounded-full border border-emerald-500 bg-emerald-100 px-3 py-1 font-sans text-xs font-extrabold text-emerald-900;
+  }
+  .vs-leading {
+    @apply text-emerald-800;
+  }
+  .vs-pulse::before {
+    content: "";
+    @apply inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-300;
+  }
+  .vs-label.vs-pulse::before {
+    @apply bg-emerald-700;
   }
   .vs-track {
     @apply mt-2 h-2 overflow-hidden rounded-full bg-slate-200;
   }
   .vs-fill {
-    @apply h-full rounded-full bg-slate-600;
+    @apply h-full rounded-full bg-slate-500;
   }
-  .vs-winner .vs-fill {
-    @apply bg-orange-600;
+  .vs-winner .vs-fill, .vs-leading .vs-fill {
+    @apply bg-emerald-600;
   }
   .vs-column {
-    box-shadow: inset 2px 0 #fb923c, inset -2px 0 #fb923c;
+    box-shadow: inset 2px 0 #059669, inset -2px 0 #059669;
   }
   @media (hover: hover) {
     .vs-panel:hover, .vs-criterion:hover {
-      @apply border-orange-500 shadow-glow-orange;
+      @apply border-emerald-600 shadow-glow-emerald;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
     .vs-panel, .vs-badge, .vs-criterion, .vs-fill {
       transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .vs-pulse::before { animation: vs-glow 1.8s ease-out 3; }
+    @keyframes vs-glow {
+      0% { box-shadow: 0 0 0 0 rgba(52,211,153,.8); }
+      85%, 100% { box-shadow: 0 0 0 6px rgba(52,211,153,0); }
     }
     #cards .vs-fill { transform-origin: left; animation: vs-grow .35s ease-out; }
     @keyframes vs-grow { from { transform: scaleX(0); } }

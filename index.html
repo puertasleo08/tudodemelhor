@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223-2">
   <style>
     body{background-color:#F8FAFC;background-image:radial-gradient(ellipse 65% 40% at 100% 0%,rgba(251,146,60,.16),transparent 60%),radial-gradient(ellipse 55% 38% at 0% 100%,rgba(234,88,12,.07),transparent 55%),radial-gradient(rgba(15,23,42,.035) 1px,transparent 1px);background-size:auto,auto,20px 20px;background-attachment:fixed}
     .timeline-line {
@@ -66,7 +66,7 @@
         </div>
       </a>
 
-      <button id="nav-toggle" aria-controls="mobile-nav" type="button" class="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand-border bg-white lg:hidden" aria-label="Abrir menu" aria-expanded="false">
+      <button id="nav-toggle" aria-controls="mobile-nav" type="button" class="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand-border bg-white md:hidden" aria-label="Abrir menu" aria-expanded="false">
         <span class="flex flex-col gap-1.5">
           <span class="block h-0.5 w-6 bg-ink"></span>
           <span class="block h-0.5 w-6 bg-ink"></span>
@@ -74,7 +74,8 @@
         </span>
       </button>
 
-      <nav id="site-nav" class="hidden flex-1 items-center justify-center gap-3 xl:gap-7 text-sm font-medium text-brand-muted lg:flex">
+      <nav id="site-nav" aria-label="Navegação principal" class="hidden flex-1 items-center justify-center gap-3 xl:gap-6 text-sm font-medium text-brand-muted md:flex">
+        <a href="/" class="transition hover:text-ink">Início</a>
         <a href="#categorias" class="transition hover:text-ink">Categorias</a>
         <a href="/categorias" class="transition hover:text-ink">Rankings</a>
         <a href="/guias" class="transition hover:text-ink">Guias</a>
@@ -83,16 +84,21 @@
         <a href="#ofertas" class="font-bold text-orange-700 shadow-glow transition hover:text-ink">Melhores Ofertas</a>
       </nav>
 
-      <div class="hidden items-center gap-4 lg:flex">
-        <a href="#home-search" class="inline-flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-5 text-sm font-medium text-brand-muted transition hover:border-orange-300 hover:text-ink">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-          Buscar
-        </a>
+      <div class="hidden items-center gap-4 md:flex">
+        <a class="sr-only focus:not-sr-only" href="#home-search">Ir à busca da Home</a>
+        <form action="/reviews" method="get" role="search">
+          <label class="relative">
+            <span class="sr-only">Buscar</span>
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <input type="search" name="q" placeholder="Buscar" class="h-11 w-36 rounded-full border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-ink outline-none backdrop-blur-sm placeholder:text-slate-400 focus:border-orange-400 focus:bg-white xl:w-48">
+          </label>
+        </form>
       </div>
     </div>
 
-    <div id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+    <div id="mobile-nav" class="hidden max-h-[75vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 md:hidden">
       <nav class="flex flex-col gap-1 text-sm">
+        <a href="/" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50">Início</a>
         <a href="#categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Categorias</a>
         <a href="/categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Rankings</a>
         <a href="/guias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Guias</a>
@@ -257,18 +263,22 @@
 
     <!-- CATEGORIES BENTO -->
     <section class="px-4 pt-8" aria-labelledby="comparar-home">
-      <div class="mx-auto grid max-w-7xl gap-5 rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50 to-white p-6 shadow-soft md:grid-cols-[1fr_auto] md:items-center md:p-8">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50 to-white p-5 shadow-soft md:grid-cols-2 lg:p-8">
         <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-orange-700">Ferramenta gratuita</p>
-          <h2 id="comparar-home" class="mt-2 text-2xl font-black text-ink md:text-3xl">Comparador de mobilidade elétrica</h2>
-          <p class="mt-2 text-brand-muted">Compare até três modelos por preço, potência e autonomia. Veja em quantos meses a economia no seu trajeto pode pagar a compra.</p>
+          <span class="inline-flex rounded-full border border-orange-300 bg-white px-3 py-1 text-xs font-extrabold tracking-wider text-orange-700">FERRAMENTA GRATUITA</span>
+          <h2 id="comparar-home" class="mt-3 text-2xl font-black tracking-tight text-ink lg:text-4xl">Comparador de mobilidade elétrica</h2>
+          <p class="mt-3 text-brand-muted">Compare até três modelos e descubra em quantos meses a economia no seu trajeto pode pagar a compra.</p>
           <div class="mt-4 flex flex-wrap gap-2 text-sm font-bold text-orange-700">
             <a class="rounded-full border border-orange-300 bg-white px-3 py-2 hover:border-orange-500" href="/comparador?a=scooter-x13-ex-foston&amp;b=foston-x13-max">X13 EX × X13 Max</a>
             <a class="rounded-full border border-orange-300 bg-white px-3 py-2 hover:border-orange-500" href="/comparador?a=honeywhale-b20&amp;b=oimotoo-s6">B20 × Oimotoo S6</a>
             <a class="rounded-full border border-orange-300 bg-white px-3 py-2 hover:border-orange-500" href="/comparador?a=hitway-h18&amp;b=honeywhale-g3-pro">H18 × G3 Pro</a>
           </div>
+          <a href="/comparador" class="mt-5 inline-flex items-center justify-center rounded-xl bg-brand-yellow px-6 py-4 font-extrabold text-black shadow-glow hover:bg-yellow-300">Comparar modelos →</a>
         </div>
-        <a href="/comparador" class="rounded-xl bg-brand-yellow px-6 py-4 text-center font-extrabold text-black shadow-glow hover:bg-yellow-300">Comparar modelos →</a>
+        <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-800 shadow-xl">
+          <img src="/assets/produtos/RANKING/SCOOTER-ELETRICA/card.webp" alt="Três scooters elétricas lado a lado sobre uma superfície refletiva" width="800" height="597" loading="lazy" class="aspect-[4/3] w-full object-cover">
+          <span class="absolute bottom-3 right-3 rounded-full border border-emerald-300 bg-emerald-100 px-4 py-2 text-sm font-extrabold text-emerald-900 shadow-soft">⚡ Economia &amp; Payback</span>
+        </div>
       </div>
     </section>
 

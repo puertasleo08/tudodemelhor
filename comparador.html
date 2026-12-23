@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://www.tudodemelhor.com.br/assets/produtos/LP/x13-max-capa-poster.webp">
   <link rel="preload" as="image" href="/assets/produtos/LP/x13-max-capa-poster.webp" fetchpriority="high">
   <link rel="icon" href="/assets/ui/logo-site/logo-tudo-melhor.jpeg">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223-2">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3GV4ZZ5WB0"></script>
   <script>
@@ -39,7 +39,7 @@
       return true;
     }
   </script>
-  <script defer src="/js/comparador.js"></script>
+  <script defer src="/js/comparador.js?v=20261223-2"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,7 +98,7 @@
 }
   </script>
 </head>
-<body class="bg-brand-bg text-ink">
+<body class="bg-brand-bg font-sans text-ink">
   <header id="site-header" class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
     <div class="mx-auto flex h-16 lg:h-20 max-w-7xl items-center gap-4 px-4 lg:gap-4 xl:gap-8">
       <a href="/" class="flex shrink-0 items-center gap-3 transition hover:opacity-90" aria-label="Tudo de Melhor — início">
@@ -110,10 +110,11 @@
           <span class="text-base font-black uppercase leading-tight tracking-wider text-orange-700 lg:text-lg">Melhor</span>
         </div>
       </a>
-      <button id="nav-toggle" aria-controls="mobile-nav" type="button" class="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand-border bg-white lg:hidden" aria-label="Abrir menu" aria-expanded="false">
+      <button id="nav-toggle" aria-controls="mobile-nav" type="button" class="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand-border bg-white md:hidden" aria-label="Abrir menu" aria-expanded="false">
         <span class="flex flex-col gap-1.5"><span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span></span>
       </button>
-      <nav id="site-nav" class="hidden flex-1 items-center justify-center gap-3 xl:gap-7 text-sm font-medium text-brand-muted lg:flex">
+      <nav id="site-nav" aria-label="Navegação principal" class="hidden flex-1 items-center justify-center gap-3 xl:gap-6 text-sm font-medium text-brand-muted md:flex">
+        <a href="/" class="transition hover:text-ink">Início</a>
         <a href="/#categorias" class="transition hover:text-ink">Categorias</a>
         <a href="/categorias" class="transition hover:text-ink">Rankings</a>
         <a href="/guias" class="transition hover:text-ink">Guias</a>
@@ -121,18 +122,19 @@
         <a href="/comparador" class="rounded-full border border-orange-300 bg-orange-50 px-3 py-2 font-bold text-orange-700 hover:border-orange-500">Comparador</a>
         <a href="/#ofertas" class="font-bold text-orange-700 shadow-glow transition hover:text-ink">Melhores Ofertas</a>
       </nav>
-      <div class="hidden items-center gap-4 lg:flex">
+      <div class="hidden items-center gap-4 md:flex">
         <form action="/reviews" method="get" role="search">
           <label class="relative">
             <span class="sr-only">Buscar</span>
             <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-dim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-            <input type="search" name="q" placeholder="Buscar" class="h-11 w-44 rounded-full border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-ink outline-none backdrop-blur-sm placeholder:text-slate-400 focus:border-orange-400 focus:bg-white xl:w-52">
+            <input type="search" name="q" placeholder="Buscar" class="h-11 w-36 rounded-full border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-ink outline-none backdrop-blur-sm placeholder:text-slate-400 focus:border-orange-400 focus:bg-white xl:w-48">
           </label>
         </form>
       </div>
     </div>
-    <div id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+    <div id="mobile-nav" class="hidden max-h-[75vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 md:hidden">
       <nav class="flex flex-col gap-1 text-sm">
+        <a href="/" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50">Início</a>
         <a href="/#categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Categorias</a>
         <a href="/categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Rankings</a>
         <a href="/guias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Guias</a>
@@ -184,7 +186,7 @@
         <section class="glass mt-6 p-4 md:p-6">
           <h2 class="text-xl font-extrabold">Veredito comparativo</h2>
           <p id="resumo" class="my-4 rounded-xl bg-slate-800 p-4 font-bold text-white"></p>
-          <div id="balanco" class="grid gap-3 sm:grid-cols-2"></div>
+          <div id="balanco" class="grid gap-4 md:grid-cols-2"></div>
         </section>
         <section id="economia" class="glass scroll-mt-28 mt-6 p-4 md:p-6">
           <h2 class="text-xl font-extrabold">Em quanto tempo a compra se paga?</h2>
@@ -203,7 +205,7 @@
             <label id="campo-combustivel" hidden>Rendimento (km/L)<input id="rendimento" type="number" min="0.1" max="500" step="any" required disabled value="11" class="mt-1 w-full rounded-xl border p-3"></label>
           </form>
           <h3 class="mb-3 font-bold">Ranking de retorno do investimento</h3>
-          <div id="retorno" aria-live="polite" aria-atomic="true" class="space-y-2"></div>
+          <div id="retorno" aria-live="polite" aria-atomic="true" class="space-y-3"></div>
           <p class="mt-4 text-sm text-brand-muted">O custo mensal de energia é a distância diária × dias de uso × consumo em Wh/km ÷ 1.000 × tarifa em R$/kWh. Usamos o mesmo consumo para todos os modelos.</p>
           <p class="mt-2 text-sm text-brand-muted">Para o transporte atual, multiplicamos os km mensais pela tarifa do app, ou dividimos os km mensais pelo rendimento em km/L e multiplicamos pelo preço do litro. No ônibus, contamos duas passagens por dia de uso.</p>
           <p class="mt-2 text-sm text-brand-muted">Arredondamos os dois custos mensais para centavos e subtraímos a energia do custo atual. O payback é o preço registrado dividido pela economia mensal positiva, arredondado para cima em meses inteiros. Juros e manutenção ficam de fora.</p>

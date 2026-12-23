@@ -339,6 +339,7 @@
       const box = $('#cards').children[i];
       box.classList.toggle('vs-winner', winner);
       const badge = box.querySelector('.vs-badge');
+      badge.classList.toggle('vs-pulse', winner);
       badge.textContent = winner ? row.letter + (best.length > 1 ? ' · Empate · ' : ' · ✓ ') + criteria[criterion] : 'Modelo ' + row.letter;
       for (const cell of document.querySelectorAll('#resultado tr')) {
         cell.cells[i + 1]?.classList.toggle('vs-column', winner);
@@ -355,27 +356,56 @@
     profiles.replaceChildren();
     const prices = rows.map(r => r.preco);
     const diff = Math.max(...prices) - Math.min(...prices);
-    $('#resumo').textContent = diff ? money(diff) + ' separam o menor e o maior preço registrado.' :
-      'Os modelos têm o mesmo preço registrado.';
-    function profile(key, title, detail) {
-      const winners = leaders(rows, key);
-      const box = element('div', 'vs-panel p-4 text-sm' + (key === criterion && winners.length ? ' vs-winner' : ''));
-      box.append(element('h3', 'font-bold text-orange-700', title),
-        element('p', 'my-1 text-base font-extrabold', (winners.length > 1 ? 'Empate · ' : '') +
-          winners.map(r => r.model.nome).join(' e ')),
-        element('p', 'text-brand-muted', winners.length ? detail(winners[0]) :
-          key === 'months' ? 'Sem prazo calculável neste cenário.' : 'Nenhuma autonomia confirmada nas fichas.'));
+    const intro = $('#resumo');
+    intro.replaceChildren(
+      element('span', 'block text-xs font-bold uppercase tracking-wider text-emerald-200', 'Diferença entre os preços registrados'),
+      element('strong', 'mt-1 block text-3xl font-black', money(diff)),
+      element('span', 'mt-2 block text-sm font-medium', 'As barras comparam valores informados. Para preço e prazo, a barra mais curta é melhor.')
+    );
+
+    function profile(key, title, format, detail) {
+      const known = rows.filter(r => Number.isFinite(r[key]));
+      const comparable = known.length >= 2;
+      const winners = comparable ? leaders(known, key) : [];
+      const active = key === criterion;
+      const box = element('div', 'vs-panel flex flex-col gap-3 p-4 text-sm md:p-5' + (active ? ' vs-selected' : ''));
+      const head = element('div', 'flex flex-wrap items-center justify-between gap-2');
+      head.append(element('h3', 'text-base font-extrabold', title));
+      if (winners.length) {
+        const tied = winners.length > 1;
+        head.append(element('span', 'vs-label', tied ? 'Empate' : '✓ Vantagem'));
+        box.append(head, element('strong', 'text-2xl font-black text-emerald-800', format(winners[0][key])),
+          element('p', 'font-bold text-emerald-800', winners.map(r => r.model.nome).join(' e ')));
+      } else {
+        head.append(element('span', 'rounded-full bg-slate-100 px-3 py-1 text-xs font-bold', 'Sem comparação'));
+        box.append(head);
+      }
+      const max = known.length ? Math.max(...known.map(r => r[key])) : 0;
+      if (known.length || key === 'km') {
+        for (const r of rows) {
+          const won = winners.includes(r);
+          const info = element('div', won ? 'vs-leading' : 'text-brand-muted');
+          const label = element('div', 'flex flex-wrap justify-between gap-x-2 text-xs');
+          label.append(element('span', 'font-bold', r.letter + ' · ' + r.model.nome),
+            element('strong', '', known.includes(r) ? format(r[key]) : 'Sem confirmação'));
+          info.append(label);
+          if (known.includes(r)) info.append(bar(r[key], max));
+          box.append(info);
+        }
+      }
+      box.append(element('p', 'mt-auto pt-1 text-xs text-brand-muted', detail));
       profiles.append(box);
     }
-    profile('preco', criteria.preco, r => money(r.preco) + ' na review. Confirme a oferta antes de comprar.');
-    profile('nota', criteria.nota, r => grade(r.nota) + ' na avaliação editorial.');
-    profile('watts', criteria.watts, r => r.watts + ' W. Em subidas, também contam o torque e o peso transportado.');
-    const missing = rows.filter(r => !Number.isFinite(r.km));
-    profile('km', 'Autonomia declarada', r => 'Até ' + r.km + ' km.' +
-      (missing.length ? ' Sem confirmação para ' + missing.map(r => r.model.nome).join(' e ') + '.' : ' O alcance real varia com a carga e o percurso.'));
-    profile('valor', criteria.valor, r => r.valor.toFixed(2).replace('.', ',') +
-      ' pontos por R$ 1.000. Dividimos a nota editorial pelo preço e multiplicamos por mil.');
-    profile('months', criteria.months, r => 'Retorno em ' + monthsText(r.months) + ' segundo os valores do simulador.');
+    profile('preco', criteria.preco, money, 'Confira o preço atual no anúncio antes da compra.');
+    profile('nota', criteria.nota, grade, 'Notas editoriais das reviews, em uma escala de 0 a 10.');
+    profile('watts', criteria.watts, n => n + ' W', 'Nas subidas, o peso transportado e o torque também contam.');
+    profile('km', 'Maior autonomia', n => 'Até ' + n + ' km',
+      rows.filter(r => Number.isFinite(r.km)).length < 2 ? 'Faltam dados para comparar o alcance.' :
+      'Alcance máximo declarado entre as fichas disponíveis. A carga e o percurso afetam o resultado.');
+    profile('valor', criteria.valor, n => n.toFixed(2).replace('.', ',') + ' pts',
+      'Pontos por R$ 1.000. Dividimos a nota editorial pelo preço e multiplicamos por mil.');
+    profile('months', criteria.months, monthsText, rows[0].months ?
+      'Prazo estimado com os valores do simulador abaixo.' : 'Sem prazo calculável. Consulte o aviso no simulador.');
   }
 
   function showRanking(rows, result, winners) {
@@ -383,24 +413,32 @@
     out.replaceChildren();
     if (result.warning) out.append(element('p', 'rounded-xl border border-orange-300 bg-orange-50 p-4 font-bold text-orange-900', result.warning));
     if (result.savings == null) return;
-    const summary = element('div', 'rounded-xl bg-slate-800 p-5 text-white');
-    summary.append(element('p', 'text-sm font-semibold', 'Economia mensal por modelo'),
-      element('strong', 'block text-2xl font-black', money(result.savings / 100)),
-      element('p', 'mt-1 text-sm', 'Transporte atual ' + money(result.current / 100) + ' − energia ' + money(result.energy / 100)));
+    const savings = money(result.savings / 100);
+    if (result.savings > 0) {
+      // O vencedor do simulador depende somente do menor prazo, mesmo com outro filtro ativo.
+      const sorted = [...rows].sort((a, b) => a.months - b.months);
+      for (const row of sorted) {
+        const pos = sorted.findIndex(entry => entry.months === row.months) + 1;
+        const win = pos === 1;
+        const panel = element('div', win ? 'vs-panel vs-winner p-5 md:p-6' : 'vs-panel p-4');
+        const head = element('div', 'flex flex-wrap items-center justify-between gap-2');
+        head.append(element('strong', 'font-extrabold', pos + 'º · ' + row.model.nome));
+        if (win) head.append(element('span', 'vs-label vs-pulse', 'MELHOR RETORNO'));
+        const line = element('div', 'mt-2 flex flex-wrap items-center justify-between gap-2');
+        line.append(element('strong', win ? 'text-3xl font-black text-emerald-900' : 'text-lg font-bold', monthsText(row.months)));
+        if (win) line.append(element('span', 'text-sm font-bold text-emerald-900', 'Economia de ' + savings + '/mês'));
+        panel.append(head, line, bar(row.months, sorted.at(-1).months));
+        if (criterion !== 'months' && winners.includes(row)) {
+          panel.append(element('span', 'mt-2 block text-xs font-bold text-orange-700', '✓ ' + criteria[criterion]));
+        }
+        out.append(panel);
+      }
+      out.append(element('p', 'text-xs text-brand-muted', 'Barras mais curtas indicam retorno mais rápido. Prazos iguais dividem a mesma posição.'));
+    }
+    const summary = element('div', 'rounded-xl bg-slate-800 p-4 text-sm text-white');
+    summary.append(element('p', 'font-bold', 'Transporte atual ' + money(result.current / 100) +
+      ' − energia ' + money(result.energy / 100) + ' = ' + savings + ' por mês'));
     out.append(summary);
-    if (result.savings <= 0) return;
-    const sorted = [...rows].sort((a, b) => a.months - b.months);
-    sorted.forEach(row => {
-      const pos = sorted.findIndex(entry => entry.months === row.months) + 1;
-      const win = winners.includes(row);
-      const panel = element('div', 'vs-panel p-4' + (win ? ' vs-winner' : ''));
-      const line = element('div', 'flex flex-wrap items-center justify-between gap-2');
-      line.append(element('strong', 'text-sm', pos + 'º · ' + row.model.nome),
-        element('span', 'text-lg font-black text-emerald-700', monthsText(row.months)));
-      panel.append(line, bar(row.months, sorted.at(-1).months));
-      if (win) panel.append(element('span', 'mt-2 block text-xs font-bold text-orange-700', '✓ ' + criteria[criterion]));
-      out.append(panel);
-    });
   }
 
   function simulate(fromUser) {
@@ -551,7 +589,7 @@
     render(invalid ? 'Modelos repetidos ou desconhecidos foram ignorados.' : 'Clique em um modelo para trocar.', false);
   }
 
-  fetch('/assets/data/comparador-modelos.json')
+  fetch('/assets/data/comparador-modelos.json?v=20261223-2')
     .then(response => {
       if (!response.ok) throw new Error(response.status);
       return response.json();
