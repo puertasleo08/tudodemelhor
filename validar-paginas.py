@@ -15,6 +15,7 @@ NON_GUIDE_EXACT = {
     "index.html",
     "categorias.html",
     "guias.html",
+    "comparador.html",
     "reviews.html",
     "sobre.html",
     "contato.html",
