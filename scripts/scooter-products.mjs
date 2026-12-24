@@ -318,7 +318,7 @@ export const PRODUCTS = [
     score100: "86",
     price: "R$ 1.079",
     priceNum: "1079.00",
-    affiliate: "https://meli.la/34aypuk",
+    affiliate: "https://meli.la/31iPUPE",
     video: "videos/PATINETE-ELETRICO/Oimotoo-Patinete-Eletrico.mp4",
     videoCaption: "Oimotoo 350W · dobrável · Bluetooth",
     hero: "https://http2.mlstatic.com/D_NQ_NP_2X_732856-MLB110923083212_052026-F-oimotoo-patinete-scooter-eletrico-350w-dobravel-cbluetooth.webp",

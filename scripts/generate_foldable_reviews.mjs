@@ -529,7 +529,7 @@ const altS6 = {
   ],
   score: '97',
   price: 'R$ 2.446',
-  meli: 'https://meli.la/1eqMgcv',
+  meli: 'https://meli.la/1GLDRGa',
   href: 'review-oimotoo-s6.html'
 };
 
@@ -680,7 +680,7 @@ const products = [
     rank: 3,
     priceLabel: 'R$ 2.999',
     priceSchema: '2999.00',
-    meli: 'https://meli.la/28brFBe',
+    meli: 'https://meli.la/2piUwY9',
     heroCaption: 'Oimotoo A9 · 600W · 40 km/h · 40 km · dobrável',
     video: null,
     gallery: [
@@ -768,7 +768,7 @@ const products = [
     rank: 5,
     priceLabel: 'R$ 2.509',
     priceSchema: '2509.00',
-    meli: 'https://meli.la/334S41E',
+    meli: 'https://meli.la/2w6hzBw',
     heroCaption: 'Dobrável 350W · 48V 7.8Ah · aro 14',
     video: null,
     gallery: [

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 
 const AFFILIATE_LINKS = [
-  { name: 'Oimotoo S6', link: 'https://meli.la/1eqMgcv' },
+  { name: 'Oimotoo S6', link: 'https://meli.la/1GLDRGa' },
   { name: 'UCITYS', link: 'https://meli.la/1gT9Gkw' },
   { name: 'Honeywhale S6-S', link: 'https://meli.la/1MDt7cC' },
   { name: 'Bike 400W', link: 'https://meli.la/16hjFVz' },

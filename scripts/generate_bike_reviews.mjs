@@ -21,7 +21,7 @@ const products = [
     score: '9.7',
     price: '2.446',
     priceDisplay: 'R$ 2.446',
-    mlLink: 'https://meli.la/1eqMgcv',
+    mlLink: 'https://meli.la/1GLDRGa',
     image: 'https://http2.mlstatic.com/D_NQ_NP_822384-MLB109485329446_042026-O.webp',
     imageAlt: 'Melhor bike elétrica dobrável Oimotoo S6 450W',
     intro1: 'A <strong>Oimotoo S6</strong> lidera nosso ranking de <a href="melhores-bicicletas-eletricas.html" class="text-brand-yellow underline decoration-brand-yellow/40 hover:decoration-brand-yellow">melhores bicicletas elétricas</a>: motor <strong>450W</strong>, <strong>bateria 48V removível</strong> e autonomia de até <strong>35 km</strong> por cerca de <strong>R$ 2.446</strong>.',

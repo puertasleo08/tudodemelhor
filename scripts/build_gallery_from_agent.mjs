@@ -11,7 +11,7 @@ const PRODUCTS = [
     brand: 'Oimotoo',
     model: 'S6',
     slug: 'review-oimotoo-s6',
-    affiliate: 'https://meli.la/1eqMgcv',
+    affiliate: 'https://meli.la/1GLDRGa',
     mainImage: 'https://http2.mlstatic.com/D_NQ_NP_822384-MLB109485329446_042026-O.webp',
     productUrl:
       'https://www.mercadolivre.com.br/oimotoo-s6-bicicleta-eletrica-dobravel-450w35km40kmh/up/MLBU3903560662?pdp_filters=item_id%3AMLB6608022580',

@@ -142,7 +142,7 @@ const RANKING_CATALOG = {
     scoreDisplay: '97',
     tags: ['Motor 450W', 'Bateria 48V', 'Autonomia 35 km', 'Dobrável'],
     price: 'R$ 2.446',
-    mlLink: 'https://meli.la/1eqMgcv',
+    mlLink: 'https://meli.la/1GLDRGa',
   },
   'review-xroymexroy-ucitys': {
     rank: 2,
@@ -261,7 +261,7 @@ const RANKING_CATALOG = {
     scoreDisplay: '92',
     tags: ['Motor 750W', 'Bateria 10.4Ah', 'Fat Tire', 'Velocidade 32km/h'],
     price: 'R$ 5.542',
-    mlLink: 'https://meli.la/1y5KwDP',
+    mlLink: 'https://meli.la/1susCYw',
   },
 };
 
@@ -957,7 +957,7 @@ const strategicProducts = [
     score: '9.2',
     priceDisplay: 'R$ 5.542',
     priceSchema: '5542.00',
-    mlLink: 'https://meli.la/1y5KwDP',
+    mlLink: 'https://meli.la/1susCYw',
     image: 'https://http2.mlstatic.com/D_NQ_NP_932379-MLA102587125925_122025-O.webp',
     imageAlt: 'Xroymexroy EB5 750W fat tire aro 20 — bicicleta elétrica com bateria 10.4Ah',
     galleryImages: [
@@ -1291,7 +1291,7 @@ function patchManualOimotooGallery() {
     modelShort: 'S6',
     score: '9.7',
     priceDisplay: 'R$ 2.446',
-    mlLink: 'https://meli.la/1eqMgcv',
+    mlLink: 'https://meli.la/1GLDRGa',
     galleryImages: resolveGalleryImages(
       { slug: 'review-oimotoo-s6', brand: 'Oimotoo', modelShort: 'S6' },
       contextGalleries

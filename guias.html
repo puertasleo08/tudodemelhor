@@ -36,8 +36,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.tudodemelhor.com.br/#organization","name":"Tudo de Melhor","url":"https://www.tudodemelhor.com.br/","logo":{"@type":"ImageObject","url":"https://www.tudodemelhor.com.br/assets/ui/logo-site/logo-tudo-melhor.jpeg"}},{"@type":"Article","headline":"Guias Práticos e Legislação de Mobilidade Elétrica 2026","description":"Hub editorial de guias práticos e legislação sobre bicicletas elétricas, scooters elétricas e patinetes: regras do CONTRAN 996, CNH, baterias, consumo e potência.","author":{"@type":"Person","@id":"https://www.tudodemelhor.com.br/sobre#leonardo-puertas","name":"Leonardo Puertas","jobTitle":"Especialista em Mobilidade Elétrica e Análise de Consumo","url":"https://www.tudodemelhor.com.br/sobre","sameAs":["https://www.linkedin.com/in/leonardo-puertas-033545444/"],"worksFor":{"@id":"https://www.tudodemelhor.com.br/#organization"}},"datePublished":"2026-11-11T16:00:00-03:00","dateModified":"2026-11-11T16:00:00-03:00","image":["https://www.tudodemelhor.com.br/assets/ui/capa-home/capa.png"],"publisher":{"@id":"https://www.tudodemelhor.com.br/#organization"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.tudodemelhor.com.br/guias"},"citation":["https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao9962023.pdf","https://www.gov.br/aneel/pt-br/assuntos/tarifas","https://www.gov.br/inmetro/pt-br"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.tudodemelhor.com.br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://www.tudodemelhor.com.br/guias"}]},{"@type":"CollectionPage","name":"Guias Práticos e Legislação de Mobilidade Elétrica","url":"https://www.tudodemelhor.com.br/guias","description":"Central de guias educativos e legislação de mobilidade elétrica divididos em Legislação & CNH, Bateria & Manutenção e Comparativos de Compra."}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261223-2">
   <style>
     body{background-color:#F8FAFC;background-image:radial-gradient(ellipse 65% 40% at 100% 0%,rgba(251,146,60,.16),transparent 60%),radial-gradient(ellipse 55% 38% at 0% 100%,rgba(234,88,12,.07),transparent 55%),radial-gradient(rgba(15,23,42,.035) 1px,transparent 1px);background-size:auto,auto,20px 20px;background-attachment:fixed}
   </style>
@@ -45,7 +45,7 @@
 <body class="bg-brand-bg text-ink font-sans antialiased min-h-screen">
 
   <header id="site-header" class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-md">
-    <div class="mx-auto flex h-16 lg:h-20 max-w-7xl items-center gap-4 px-4 lg:gap-8">
+    <div class="mx-auto flex h-16 lg:h-20 max-w-7xl items-center gap-4 px-4 lg:gap-4 xl:gap-8">
       <a href="/" class="flex shrink-0 items-center gap-3 transition hover:opacity-90" aria-label="Tudo de Melhor — início">
         <div class="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-brand-bg shadow-glow-orange lg:h-12 lg:w-12">
           <img src="/assets/ui/logo-site/logo-tudo-melhor.jpeg" alt="Logo Tudo de Melhor" class="h-full w-full object-cover" width="48" height="48">
@@ -56,7 +56,7 @@
         </div>
       </a>
 
-      <button id="nav-toggle" type="button" class="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand-border bg-white md:hidden" aria-label="Abrir menu" aria-expanded="false">
+      <button id="nav-toggle" aria-controls="mobile-nav" type="button" class="ml-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand-border bg-white md:hidden" aria-label="Abrir menu" aria-expanded="false">
         <span class="flex flex-col gap-1.5">
           <span class="block h-0.5 w-6 bg-ink"></span>
           <span class="block h-0.5 w-6 bg-ink"></span>
@@ -64,11 +64,13 @@
         </span>
       </button>
 
-      <nav id="site-nav" class="hidden flex-1 items-center justify-center gap-7 text-sm font-medium text-brand-muted md:flex">
+      <nav id="site-nav" aria-label="Navegação principal" class="hidden flex-1 items-center justify-center gap-3 xl:gap-6 text-sm font-medium text-brand-muted md:flex">
+        <a href="/" class="transition hover:text-ink">Início</a>
         <a href="/#categorias" class="transition hover:text-ink">Categorias</a>
         <a href="/categorias" class="transition hover:text-ink">Rankings</a>
         <a href="/guias" class="font-semibold text-ink">Guias</a>
         <a href="/reviews" class="transition hover:text-ink">Reviews</a>
+        <a href="/comparador" class="rounded-full border border-orange-300 bg-orange-50 px-3 py-2 font-bold text-orange-700 hover:border-orange-500">Comparador</a>
         <a href="/#ofertas" class="font-bold text-orange-700 shadow-glow transition hover:text-ink">Melhores Ofertas</a>
       </nav>
 
@@ -80,18 +82,20 @@
               <circle cx="11" cy="11" r="7"></circle>
               <path d="M20 20l-3.5-3.5"></path>
             </svg>
-            <input type="search" name="q" placeholder="Buscar" class="h-11 w-44 rounded-full border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-ink outline-none backdrop-blur-sm placeholder:text-slate-400 focus:border-orange-400 focus:bg-white lg:w-52">
+            <input type="search" name="q" placeholder="Buscar" class="h-11 w-36 rounded-full border border-slate-200 bg-slate-50 pl-11 pr-4 text-sm text-ink outline-none backdrop-blur-sm placeholder:text-slate-400 focus:border-orange-400 focus:bg-white xl:w-48">
           </label>
         </form>
       </div>
     </div>
 
-    <div id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+    <div id="mobile-nav" class="hidden max-h-[75vh] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 md:hidden">
       <nav class="flex flex-col gap-1 text-sm">
+        <a href="/" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50">Início</a>
         <a href="/#categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Categorias</a>
         <a href="/categorias" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Rankings</a>
         <a href="/guias" class="rounded-lg px-3 py-3 font-semibold text-ink hover:bg-slate-50">Guias</a>
         <a href="/reviews" class="rounded-lg px-3 py-3 text-brand-muted hover:bg-slate-50 hover:text-ink">Reviews</a>
+        <a href="/comparador" class="rounded-lg border border-orange-300 bg-orange-50 px-3 py-3 font-bold text-orange-700 hover:border-orange-500">Comparador</a>
         <a href="/#ofertas" class="rounded-lg px-3 py-3 font-bold text-orange-700">Melhores Ofertas</a>
       </nav>
       <form action="/reviews" method="get" role="search">
@@ -156,6 +160,7 @@
             <button type="button" data-tag="legislacao" class="guide-tag-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-brand-muted transition hover:border-orange-300 hover:text-ink sm:text-sm" aria-pressed="false">Legislação &amp; CNH</button>
             <button type="button" data-tag="bateria" class="guide-tag-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-brand-muted transition hover:border-orange-300 hover:text-ink sm:text-sm" aria-pressed="false">Bateria &amp; Manutenção</button>
             <button type="button" data-tag="comparativos" class="guide-tag-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-brand-muted transition hover:border-orange-300 hover:text-ink sm:text-sm" aria-pressed="false">Comparativos de Compra</button>
+            <button type="button" data-tag="lojistas" class="guide-tag-btn rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-brand-muted transition hover:border-orange-300 hover:text-ink sm:text-sm" aria-pressed="false">Para Lojistas</button>
           </div>
           <p class="text-xs font-medium text-brand-dim">32 guias estratégicos do cluster Mobilidade Elétrica</p>
         </div>
@@ -163,6 +168,39 @@
 
       <section aria-label="Grade Bento de guias práticos">
         <div id="guides-bento" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+
+          <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-2" data-tag="lojistas">
+            <div>
+              <img src="/assets/produtos/BLOG/bicicleta-eletrica-ou-scooter-eletrica.webp" alt="Bicicleta elétrica urbana ao lado de uma scooter elétrica" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <h2 class="mb-2 text-xl font-bold leading-snug text-ink">
+                <a href="/como-lojas-de-bicicletas-e-scooters-eletricas-atraem-clientes-no-google" class="transition hover:text-orange-500">Como lojas de bicicletas e scooters elétricas atraem clientes no Google</a>
+              </h2>
+              <p class="mb-4 text-sm leading-relaxed text-brand-muted">Guia de marketing digital para lojas e oficinas de bicicletas elétricas. Configure o Perfil da Empresa, melhore páginas de produto e meça os contatos.</p>
+            </div>
+            <a href="/como-lojas-de-bicicletas-e-scooters-eletricas-atraem-clientes-no-google" class="inline-flex h-10 w-full items-center justify-center rounded-xl bg-brand-yellow px-4 text-xs font-extrabold text-black shadow-glow transition hover:brightness-105">Ver o plano para lojistas →</a>
+          </article>
+
+          <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-2" data-tag="bateria">
+            <div>
+              <img src="/assets/produtos/BLOG/como-cuidar-bateria-litio-bicicleta-scooter-eletrica.webp" alt="Bateria de lítio removível para bicicleta elétrica" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <h2 class="mb-2 text-xl font-bold leading-snug text-ink">
+                <a href="/o-que-avaliar-no-imovel-para-ter-bicicleta-ou-scooter-eletrica" class="transition hover:text-orange-500">O que avaliar no imóvel para ter bicicleta ou scooter elétrica</a>
+              </h2>
+              <p class="mb-4 text-sm leading-relaxed text-brand-muted">Checklist para carregar e guardar bicicleta ou scooter elétrica no apartamento. Confira regras do condomínio, vaga, tomada, elevador e ciclovias.</p>
+            </div>
+            <a href="/o-que-avaliar-no-imovel-para-ter-bicicleta-ou-scooter-eletrica" class="inline-flex h-10 w-full items-center justify-center rounded-xl bg-brand-yellow px-4 text-xs font-extrabold text-black shadow-glow transition hover:brightness-105">Conferir o checklist do imóvel →</a>
+          </article>
+
+          <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-2" data-tag="comparativos">
+            <div>
+              <img src="/assets/produtos/BLOG/o-que-e-pedal-assistido-como-funciona.webp" alt="Bicicleta elétrica dobrável com pedal assistido para uso urbano" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <h2 class="mb-2 text-xl font-bold leading-snug text-ink">
+                <a href="/bicicleta-eletrica-emagrece-ou-substitui-academia" class="transition hover:text-orange-500">Bicicleta elétrica emagrece? Quando o pedal substitui o cardio</a>
+              </h2>
+              <p class="mb-4 text-sm leading-relaxed text-brand-muted">Compare calorias e esforço em 30 minutos de bicicleta elétrica, bike comum e ergométrica. Veja quando o pedal assistido conta como cardio.</p>
+            </div>
+            <a href="/bicicleta-eletrica-emagrece-ou-substitui-academia" class="inline-flex h-10 w-full items-center justify-center rounded-xl bg-brand-yellow px-4 text-xs font-extrabold text-black shadow-glow transition hover:brightness-105">Comparar esforço e calorias →</a>
+          </article>
 
           <!-- CARD 1: Destaque Bento (col-span-3) - PUBLICADO -->
           <article class="glass flex flex-col justify-between overflow-hidden border-orange-200 p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-3" data-tag="legislacao">
@@ -273,7 +311,7 @@
           <!-- CARD 5: Bento 2 cols -->
           <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-2" data-tag="bateria">
             <div>
-              <img src="/assets/produtos/BLOG/pode-lavar-bicicleta-eletrica-andar-na-chuva.webp" alt="Pode Andar de Bicicleta Elétrica, Patinete ou Scooter na Chuva?" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/patinete-eletrico-bicicleta-eletrica-pode-andar-na-chuva.webp" alt="Condutores de patinete e bicicleta elétrica circulam em uma rua molhada pela chuva" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">Bateria &amp; Manutenção</span>
                 <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Guia 2026</span>
@@ -319,7 +357,7 @@
           <!-- CARD 7: Bento 3 cols -->
           <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-3" data-tag="comparativos">
             <div>
-              <img src="/assets/produtos/BLOG/bicicleta-eletrica-ou-scooter-eletrica.webp" alt="Guia Definitivo da Linha X13 no Brasil: Foston X13 EX, X13 Max, AZM X13 e X13 Chopper 60V" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/diferenca-scooter-x13-foston-chopper-60v-max.webp" alt="Patinete elétrico preto ao lado de uma scooter estilo chopper com banco e pneus largos" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">Comparativos de Compra</span>
                 <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Guia 2026</span>
@@ -388,7 +426,7 @@
           <!-- CARD 10: Bento 2 cols -->
           <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-2" data-tag="legislacao">
             <div>
-              <img src="/assets/produtos/BLOG/scooter-eletrica-precisa-de-cnh.webp" alt="Bicicleta Elétrica 1000W Precisa de CNH e Placa em 2026? Regras do CONTRAN 996" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/bicicleta-eletrica-1000w-precisa-cnh.webp" alt="Bicicleta elétrica de pneus largos com capacete sobre o selim ao lado de uma ciclovia" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">Legislação &amp; CNH</span>
                 <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Guia 2026</span>
@@ -480,7 +518,7 @@
           <!-- CARD 14: Bento 3 cols -->
           <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-3" data-tag="bateria">
             <div>
-              <img src="/assets/produtos/BLOG/vida-util-bateria-litio-48v-60v.webp" alt="Bateria de Lítio ou Chumbo-Ácido (e Grafeno): Qual Dura Mais em Scooter e Bike Elétrica?" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/bateria-litio-ou-chumbo-acido-scooter-bike.webp" alt="Bateria alongada de bicicleta elétrica ao lado de uma bateria retangular com dois terminais" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">Bateria &amp; Manutenção</span>
                 <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Guia 2026</span>
@@ -687,7 +725,7 @@
           <!-- CARD 23: Bento 3 cols -->
           <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-3" data-tag="bateria">
             <div>
-              <img src="/assets/produtos/BLOG/quanto-gasta-carregar-scooter-bicicleta-eletrica.webp" alt="Quanto Custa Trocar a Bateria de Bicicleta ou Scooter Elétrica?" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/quanto-custa-trocar-bateria-bicicleta-scooter-eletrica.webp" alt="Pessoa manuseia a bateria removível de uma bicicleta elétrica em uma oficina" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">Bateria &amp; Manutenção</span>
                 <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Guia 2026</span>
@@ -756,7 +794,7 @@
           <!-- CARD 26: Bento 2 cols -->
           <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-2" data-tag="bateria">
             <div>
-              <img src="/assets/produtos/BLOG/quanto-gasta-carregar-scooter-bicicleta-eletrica.webp" alt="Quanto Gasta de Energia Carregar Patinete e Bike Elétrica por Mês?" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/quanto-gasta-energia-carregar-scooter-bike-eletrica.webp" alt="Carregador de bicicleta elétrica conectado a um medidor de consumo na tomada" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">Bateria &amp; Manutenção</span>
                 <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Guia 2026</span>
@@ -779,7 +817,7 @@
           <!-- CARD 27: Bento 2 cols -->
           <article class="glass flex flex-col justify-between p-6 transition hover:-translate-y-1 hover:shadow-glow lg:col-span-2" data-tag="comparativos">
             <div>
-              <img src="/assets/produtos/BLOG/scooter-eletrica-ou-moto-gasolina.webp" alt="Vale a Pena Trocar Uber e 99 por Scooter Elétrica? Calculadora 2026" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/trocar-uber-por-scooter-eletrica-vale-a-pena.webp" alt="Pessoa de capacete usa um patinete elétrico na ciclovia ao lado do trânsito urbano" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-300 bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700">Comparativos de Compra</span>
                 <span class="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">Guia 2026</span>
@@ -852,7 +890,7 @@
           <!-- Card 30: Acabou a Bateria no Meio do Caminho -->
           <article class="guide-card glass flex flex-col justify-between p-6 lg:col-span-2" data-tag="bateria">
             <div>
-              <img src="/assets/produtos/BLOG/como-cuidar-bateria-litio-bicicleta-scooter-eletrica.webp" alt="Acabou a bateria da bike elétrica no caminho: e agora?" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
+              <img src="/assets/produtos/BLOG/acabou-bateria-bicicleta-eletrica-o-que-fazer.webp" alt="Ciclista olha o visor de bateria baixa no guidão da bicicleta elétrica em uma ciclovia" width="1376" height="768" loading="lazy" class="mb-4 aspect-video w-full rounded-xl object-cover object-center">
               <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <span class="inline-flex items-center rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-orange-700">Emergência</span>
                 <span class="text-xs font-medium text-brand-dim">BMS &amp; Pedais</span>
@@ -1000,6 +1038,7 @@
           <a href="/" class="hover:text-orange-600">Home</a>
           <a href="/categorias" class="hover:text-orange-600">Rankings</a>
           <a href="/guias" class="hover:text-orange-600">Guias</a>
+          <a href="/comparador" class="font-bold text-orange-700 hover:text-orange-500">Comparador</a>
           <a href="/reviews" class="hover:text-orange-600">Reviews</a>
           <a href="/#metodologia" class="hover:text-orange-600">Metodologia</a>
         </div>
